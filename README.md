@@ -1,109 +1,151 @@
-# 🏛️ Relic Odyssey: Jungle Guardian
+<div align="center">
 
-A premium, highly-attractive 3D endless runner mobile/web game with an original ancient jungle-adventure theme. Built with modern Three.js WebGL and procedural Web Audio.
+# 🏛️ 3D TEMPLE RUN : RELIC ODYSSEY
+### *A Next-Generation 3D Ancient Jungle Endless Runner*
 
----
+[![Live Demo](https://img.shields.io/badge/🎮_Live_Game-Play_Now-f59e0b?style=for-the-badge&logo=cloudflare&logoColor=white)](https://3d-temple-run.pages.dev)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-Deployed-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://3d-temple-run.pages.dev)
+[![Three.js](https://img.shields.io/badge/Three.js-r162-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
+[![WebGL](https://img.shields.io/badge/WebGL-2.0-990000?style=for-the-badge&logo=webgl&logoColor=white)](https://get.webgl.org/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-## 🌟 Game Highlights
+<br />
 
-- **5 Unique 3D Biomes**:
-  1. 🌿 **Emerald Jungle** (Overgrown stone pathways, waterfalls, glowing pollen)
-  2. 🏛️ **Lost Temple** (Golden sandstone, burning wall torches, hieroglyphic pillars)
-  3. 💎 **Crystal Cave** (Subterranean caves, glowing crystals, neon fog)
-  4. 🌋 **Lava Ruins** (Obsidian bridges, magma chasms, fire jets, falling embers)
-  5. ☁️ **Sky Bridge** (Ancient suspension bridges high above clouds)
-
-- **3D Procedural Rigged Characters & Companions**:
-  - *Leo Explorer*, *Maya Sun-Priestess*, *Shadow Ninja*, *Golden Sentinel*, *Cyber Explorer*
-  - *Spirit Fox*, *Baby Phoenix*, *Golden Golem Pup*
-
-- **Power-Ups & Physics**:
-  - 🧲 **Relic Magnet**: Pulls nearby golden coins.
-  - 🛡️ **Sun Aegis Shield**: Protects from fatal obstacle collisions.
-  - 🦅 **Sky Glider Boost**: Fly high above ground traps into golden coin rings.
-  - ⏳ **Chrono Shift (Slow-Mo)**: Dilates time for high-speed corners.
-  - ⚡ **2X Multiplier**: Boosts score and gold gains.
-
-- **100% Procedural Web Audio Synthesizer**:
-  - Dynamic tribal percussion, basslines, and arpeggios that adapt to each biome.
-  - Crisp sound effects for jumping, sliding, turning, crashes, coin chimes, and guardian roars. Zero external MP3 404 dependencies!
-
-- **Controls**:
-  - 📱 **Mobile Touch**: Swipe Left/Right (Lane Change & 90° Corner Turns), Swipe Up (Jump), Swipe Down (Slide).
-  - 💻 **Keyboard**: `A` / `D` or `←` / `→` (Lanes & Turns), `W` / `↑` / `Space` (Jump), `S` / `↓` (Slide), `P` / `Esc` (Pause).
+**[🎮 PLAY LIVE DEMO](https://3d-temple-run.pages.dev)** • **[✨ Features](#-key-features)** • **[🗺️ Biomes](#-5-dynamic-3d-biomes)** • **[🕹️ Controls](#-controls)** • **[🚀 Deployment](#-deployment-guide)**
 
 ---
 
-## 🚀 How to Deploy to Cloudflare Pages (100% Free)
+</div>
 
-### Method 1: Direct Drag & Drop (Fastest - 1 minute)
-1. Log into [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to **Workers & Pages** -> **Create Application** -> **Pages** -> **Upload assets**.
-2. Set a project name (e.g. `relic-odyssey-game`).
-3. Drag and drop this whole game folder (or the root directory containing `index.html`) directly into the upload box.
-4. Click **Deploy Site**! Your 3D game is immediately live worldwide on Cloudflare's ultra-fast global CDN for free with SSL!
+## 📖 Overview
 
-### Method 2: Via GitHub Repository
-1. Push this folder to your GitHub account:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial release of Relic Odyssey 3D"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/relic-odyssey.git
-   git push -u origin main
-   ```
-2. In Cloudflare Pages, select **Connect to Git** and choose the repository.
-3. Build Settings:
-   - **Framework preset**: None
-   - **Build command**: *(leave blank)*
-   - **Build output directory**: `.` (or `/` root)
-4. Click **Save and Deploy**. Cloudflare will automatically build and deploy your game on every push!
+**3D Temple Run: Relic Odyssey** is a premium, high-speed 3D endless runner web and mobile game inspired by ancient Mayan and Aztec folklore. Escape through mysterious temple ruins, lush overgrown jungles, crystalline caverns, and bubbling magma chasms while being pursued by the mythical **Jungle Guardian**.
+
+Built completely with **Three.js (WebGL)** and a custom **Procedural Web Audio Synthesizer**, requiring **zero build steps** and **zero external MP3 dependencies**!
 
 ---
 
-## 💻 Local Testing
+## 🌟 Key Features
 
-To test and play locally, start any local HTTP server:
+- 🌿 **5 Dynamic Biomes**: Seamlessly transitions into a brand-new environment every **500 meters** (sky, lighting, music, fog, and particle systems shift in real-time!).
+- 🏃 **Rigged 3D Adventurer**: Smooth jumping, sliding, lane changes, and body animations.
+- 👹 **Mythical Jungle Guardian**: Pursues the runner along the flank with dynamic footstep sounds and roar effects.
+- 🪙 **100% Smooth Collectible Engine**: Snappy, magnetic coin & ruby gem pickup physics with joyful sound chimes and sparkles.
+- 🗿 **Authentic Mayan Obstacles**: Carved stone Totem Obelisks with glowing ruby eyes, Golden Sun God Temple Gates to slide under, Mossy Redwood Logs to leap over, and Fire Gargoyle Altars.
+- 🎵 **Procedural Web Audio Engine**: Dynamic background tribal percussion, basslines, and melodic synths generated entirely in real-time via the Web Audio API.
+- 🛍️ **Shop & Customization**: Unlock 5 character skins (*Leo Explorer, Maya Sun-Priestess, Shadow Ninja, Golden Sentinel, Cyber Explorer*) and 3 companion pets (*Spirit Fox, Baby Phoenix, Golden Golem Pup*).
+- 🎁 **Retention Systems**: 7-day daily login reward calendar, dynamic quest tracker, and local high-score tournaments.
 
-```bash
-# Using Python 3:
-python3 -m http.server 3000
+---
 
-# Then open http://localhost:3000 in your browser!
+## 🗺️ 5 Dynamic 3D Biomes
+
+| Distance | Biome | Description | Atmosphere |
+| :--- | :--- | :--- | :--- |
+| **0m – 500m** | 🌿 **Emerald Jungle** | Ancient sunlit canopy, giant tropical trees & palms | Azure sky, pollen mist, warm sunlight |
+| **500m – 1000m** | 🏛️ **Lost Temple** | Golden sandstone corridors & burning wall braziers | Amber sunset, sparks, golden runes |
+| **1000m – 1500m** | 💎 **Crystal Cave** | Subterranean caverns with glowing crystals | Neon cyan ceiling, violet crystal dust |
+| **1500m – 2000m** | 🌋 **Lava Ruins** | Obsidian bridges over boiling magma chasms | Fiery red sky, rising embers, smoke |
+| **2000m+** | ☁️ **Sky Bridge** | Suspended wooden plank bridges in the clouds | Sunrise horizon, morning cloud mist |
+
+---
+
+## 🕹️ Controls
+
+### 📱 Mobile / Touch Gestures
+| Gesture | Action |
+| :--- | :--- |
+| **Swipe Left / Right** | Switch between the 3 running lanes |
+| **Swipe Up** | Jump over fallen logs, boulders, and floor spikes |
+| **Swipe Down** | Slide under high Golden Sun Gates & archways |
+
+### 💻 Keyboard (Desktop)
+| Key | Action |
+| :--- | :--- |
+| `A` / `D` or `←` / `→` | Steer Left / Right |
+| `W` / `↑` / `Space` | Jump |
+| `S` / `↓` | Slide |
+| `P` / `Escape` | Pause / Resume Game |
+
+---
+
+## 🧲 Power-Ups & Special Perks
+
+- 🧲 **Relic Magnet**: Pulls all nearby gold coins directly to the runner.
+- 🛡️ **Sun Aegis Shield**: Absorbs one fatal collision without crashing.
+- 🦅 **Sky Glider Flight**: Takes off into the air, flying safely above ground obstacles into coin rings.
+- ⏳ **Chrono Shift (Slow-Mo)**: Dilates time, giving precision control through tricky obstacles.
+- ⚡ **2X Multiplier**: Doubles score streak points and coin earnings.
+
+---
+
+## 🏗️ Project Structure
+
+```
+├── index.html                  # Master HTML container with WebGL canvas & HUD
+├── _headers                    # Cloudflare security & caching rules
+├── _redirects                  # SPA route redirects
+├── src/
+│   ├── main.js                 # Application bootstrap & entry
+│   ├── style.css               # Aztec Gold glassmorphic UI stylesheet
+│   ├── audio/
+│   │   ├── MusicEngine.js      # Procedural real-time Web Audio background music
+│   │   └── SoundSynth.js       # Procedural sound effects synthesizer
+│   ├── core/
+│   │   ├── CameraController.js # Dynamic 3rd-person chase camera with FOV scaling
+│   │   ├── Game.js             # Core game loop, state machine & 3D collision engine
+│   │   ├── InputManager.js     # Touch swipe, keyboard & tilt input handling
+│   │   └── Storage.js          # LocalStorage persistence for currencies & unlocks
+│   ├── entities/
+│   │   ├── Glider.js           # Flying glider wings model
+│   │   ├── Guardian.js         # Mythical Chaser Guardian monster
+│   │   ├── Pet.js              # Companion pets with orbit physics
+│   │   └── Player.js           # Rigged adventurer with 5 unlockable skins
+│   ├── systems/
+│   │   ├── MissionManager.js   # Dynamic quest tracker
+│   │   ├── ParticleSystem.js   # GPU particle emitters (pollen, embers, sparks)
+│   │   └── PowerUpManager.js   # Power-up state machine & magnet physics
+│   ├── ui/
+│   │   ├── DailyRewardsUI.js   # 7-day login reward streak modal
+│   │   ├── LeaderboardUI.js    # High-score tournament leaderboards
+│   │   ├── ShopUI.js           # In-game skin & pet store
+│   │   └── UIManager.js        # HUD overlays, toasts, and screen transitions
+│   └── world/
+│       ├── Biomes.js           # Configuration for the 5 environments
+│       ├── ChunkBuilder.js     # 3D procedural track chunks, trees & ruins
+│       ├── CollectibleFactory.js # 3D Coins, gems, chests, and power-up orbs
+│       ├── ObstacleFactory.js  # 3D Totem Obelisks, Sun Gates, and Redwood Logs
+│       └── WorldManager.js     # Infinite streaming & chunk recycling
 ```
 
 ---
 
-## 🛠️ Architecture
+## 🚀 Deployment Guide
 
-- `index.html` - Master HTML entry point with canvas and HUD overlay
-- `src/style.css` - Aztec/Mayan gold glassmorphism UI styles
-- `src/main.js` - Application bootstrap
-- `src/core/`
-  - `Game.js` - Central loop, state machine, collision engine
-  - `Storage.js` - LocalStorage state persistence
-  - `InputManager.js` - Touch swipe, keyboard, tilt coordinator
-  - `CameraController.js` - Dynamic chase camera with speed FOV & shake
-- `src/world/`
-  - `Biomes.js` - Configuration for the 5 environments
-  - `ChunkBuilder.js` - Procedural 3D track pieces & geometry
-  - `ObstacleFactory.js` - 3D obstacle models & hitboxes
-  - `CollectibleFactory.js` - 3D coins, gems, chests, and powerups
-  - `WorldManager.js` - Infinite streaming manager
-- `src/entities/`
-  - `Player.js` - Rigged adventurer with animations & skins
-  - `Guardian.js` - Mythical chaser monster entity
-  - `Pet.js` - Companion pets with orbital physics & perks
-  - `Glider.js` - Flying boost wings model
-- `src/systems/`
-  - `PowerUpManager.js` - Power-up buffs & magnet physics
-  - `MissionManager.js` - Quest progression tracker
-  - `ParticleSystem.js` - GPU particle emitters (mist, sparks, embers)
-- `src/audio/`
-  - `SoundSynth.js` - Web Audio procedural sound effects synthesizer
-  - `MusicEngine.js` - Procedural dynamic adventure music engine
-- `src/ui/`
-  - `UIManager.js` - HUD, screen switcher, toasts
-  - `ShopUI.js` - Store for skins, pets, and upgrades
-  - `DailyRewardsUI.js` - 7-day login calendar
-  - `LeaderboardUI.js` - Tournament ranking tables
+### 1. Cloudflare Pages (Recommended - 100% Free Forever)
+This project is pre-configured with zero build dependencies (`type="importmap"` with Three.js CDN):
+
+```bash
+# Deploy with Wrangler CLI:
+npx wrangler pages deploy . --project-name=3d-temple-run
+```
+Or simply drag and drop the folder into the **[Cloudflare Dashboard](https://dash.cloudflare.com/)** under **Workers & Pages** -> **Upload assets**.
+
+### 2. Local Development
+To run the game locally:
+```bash
+# Start a simple HTTP server:
+python3 -m http.server 3000
+
+# Open in your browser:
+# http://localhost:3000
+```
+
+---
+
+## 📜 License
+This project is open-source under the **MIT License**.
+
+<div align="center">
+  <sub>Built with ❤️ for 3D Game Enthusiasts worldwide.</sub>
+</div>
