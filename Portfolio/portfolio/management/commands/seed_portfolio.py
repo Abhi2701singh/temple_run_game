@@ -1,0 +1,541 @@
+from django.core.management.base import BaseCommand
+from django.contrib.auth import get_user_model
+from portfolio.models import (
+    Profile, Stat, Philosophy, SkillCategory, Skill,
+    CurrentlyExploring, Experience, Project, Education,
+    Achievement, Certification, JourneyMilestone, Hobby,
+    Value, Testimonial, BlogPost
+)
+
+class Command(BaseCommand):
+    help = "Seed database with Abhinav Singh's real portfolio data without demo placeholders"
+
+    def handle(self, *args, **options):
+        self.stdout.write(self.style.NOTICE("Seeding portfolio data with authentic information..."))
+
+        # 1. Superuser
+        User = get_user_model()
+        if not User.objects.filter(username="admin").exists():
+            User.objects.create_superuser("admin", "admin@example.com", "admin123")
+            self.stdout.write(self.style.SUCCESS("Created default superuser: username='admin', password='admin123'"))
+        else:
+            self.stdout.write(self.style.NOTICE("Superuser 'admin' already exists."))
+
+        # 2. Profile
+        profile, created = Profile.objects.update_or_create(
+            id=1,
+            defaults={
+                "name": "ABHINAV SINGH",
+                "roles": "Python Full-Stack Developer | Software Developer | Problem Solver",
+                "hero_greeting": "Hi, I'm Abhinav Singh 👋",
+                "hero_tagline": "Python Full-Stack Developer",
+                "hero_intro": "Aspiring Software Developer passionate about Full-Stack Development, Problem-Solving and building impactful software solutions.",
+                "about_title": "More Than Just Code.",
+                "about_intro": "I am an aspiring Software Developer passionate about Full-Stack Development, Problem-Solving and building impactful software solutions. I specialize in crafting robust backend architectures with Python and Django and designing seamless web applications.",
+                "about_journey": "Undergraduate Computer Science Engineer at United Institute of Technology with practical hands-on experience in Django full-stack web development and machine learning.",
+                "about_motivation": "Driven by solving real-world challenges through clean software architecture, reliable backend systems, and continuous learning.",
+                "location": "Prayagraj, Uttar Pradesh, India",
+                "current_role": "Python Full-Stack Developer & Software Engineer",
+                "availability": "Available for Full-Stack & Software Engineering Roles",
+                "interests": "Full-Stack Web Architecture, Machine Learning, System Design, Problem Solving, Open Source",
+                "github_url": "https://github.com/Abhi2701Singh",
+                "github_username": "Abhi2701Singh",
+                "linkedin_url": "https://www.linkedin.com/in/abhinav-singh-303869294/",
+                "email": "erabhinav2701@gmail.com",
+                "phone": "",
+                "meta_description": "Official portfolio of Abhinav Singh - Python Full-Stack Developer, Software Developer, and Problem Solver."
+            }
+        )
+        self.stdout.write(self.style.SUCCESS("Updated Profile with clean real data"))
+
+        # 3. Stats
+        stats_data = [
+            {"label": "Projects", "value": "4+", "suffix": "", "icon": "folder-git-2", "order": 1},
+            {"label": "Technologies", "value": "10+", "suffix": "", "icon": "cpu", "order": 2},
+            {"label": "Hackathons", "value": "2+", "suffix": "", "icon": "zap", "order": 3},
+            {"label": "Certifications", "value": "7+", "suffix": "", "icon": "award", "order": 4},
+        ]
+        for s in stats_data:
+            Stat.objects.update_or_create(label=s["label"], defaults=s)
+        self.stdout.write(self.style.SUCCESS("Seeded Stats"))
+
+        # 4. Philosophy
+        philosophy_data = [
+            {
+                "title": "Problem Solver",
+                "description": "Approaching complex challenges by breaking them down into manageable algorithmic components and designing scalable, elegant solutions.",
+                "icon": "cpu",
+                "accent_color": "purple",
+                "order": 1,
+            },
+            {
+                "title": "Continuous Learner",
+                "description": "Constantly exploring modern frameworks, software engineering best practices, and new technologies to stay ahead in an evolving landscape.",
+                "icon": "book-open",
+                "accent_color": "indigo",
+                "order": 2,
+            },
+            {
+                "title": "Builder",
+                "description": "Transforming abstract requirements and ideas into functional, production-ready, and intuitive digital applications.",
+                "icon": "hammer",
+                "accent_color": "violet",
+                "order": 3,
+            },
+            {
+                "title": "Team Player",
+                "description": "Valuing clear communication, active collaboration, constructive code reviews, and positive cross-functional synergy.",
+                "icon": "users",
+                "accent_color": "blue",
+                "order": 4,
+            },
+        ]
+        for p in philosophy_data:
+            Philosophy.objects.update_or_create(title=p["title"], defaults=p)
+        self.stdout.write(self.style.SUCCESS("Seeded Philosophy"))
+
+        # 5. Skills & Categories
+        categories_data = [
+            {
+                "name": "Programming Languages",
+                "order": 1,
+                "skills": [
+                    {"name": "Python", "description": "Primary programming language", "level": "Proficient", "icon_class": "python", "order": 1},
+                ]
+            },
+            {
+                "name": "Web Technologies / Frameworks",
+                "order": 2,
+                "skills": [
+                    {"name": "HTML", "description": "Semantic markup and accessible structure", "level": "Proficient", "icon_class": "html5", "order": 1},
+                    {"name": "CSS", "description": "Modern responsive layout styling and animations", "level": "Proficient", "icon_class": "css3", "order": 2},
+                    {"name": "Bootstrap", "description": "Responsive grid and UI component framework", "level": "Proficient", "icon_class": "bootstrap", "order": 3},
+                    {"name": "Django", "description": "Full-stack web development framework", "level": "Proficient", "icon_class": "django", "order": 4},
+                    {"name": "Flask", "description": "Lightweight microframework for APIs and web services", "level": "Familiar", "icon_class": "flask", "order": 5},
+                ]
+            },
+            {
+                "name": "Databases",
+                "order": 3,
+                "skills": [
+                    {"name": "MySQL", "description": "Relational database design and queries", "level": "Proficient", "icon_class": "database", "order": 1},
+                    {"name": "SQLite", "description": "Embedded relational database for agile development", "level": "Proficient", "icon_class": "database", "order": 2},
+                ]
+            },
+            {
+                "name": "Libraries",
+                "order": 4,
+                "skills": [
+                    {"name": "NumPy", "description": "High-performance array computing and mathematical operations", "level": "Proficient", "icon_class": "binary", "order": 1},
+                    {"name": "Pandas", "description": "Data manipulation and structured analysis", "level": "Proficient", "icon_class": "table", "order": 2},
+                ]
+            },
+            {
+                "name": "Tools",
+                "order": 5,
+                "skills": [
+                    {"name": "GitHub", "description": "Version control, branching, and team collaboration", "level": "Proficient", "icon_class": "github", "order": 1},
+                    {"name": "VS Code", "description": "Primary integrated development environment and tooling", "level": "Proficient", "icon_class": "code-2", "order": 2},
+                ]
+            }
+        ]
+
+        for cat_item in categories_data:
+            cat, _ = SkillCategory.objects.get_or_create(name=cat_item["name"], defaults={"order": cat_item["order"]})
+            for s in cat_item["skills"]:
+                Skill.objects.update_or_create(category=cat, name=s["name"], defaults=s)
+        self.stdout.write(self.style.SUCCESS("Seeded Skill Categories and Skills"))
+
+        # 6. Currently Exploring (Clean without placeholder brackets)
+        CurrentlyExploring.objects.all().delete()
+        exploring_data = [
+            {
+                "technology": "Docker & FastAPI",
+                "why": "Containerizing microservices and building high-throughput asynchronous REST APIs.",
+                "progress": "Active Study",
+                "next_goal": "Deploy containerized Django and FastAPI applications on cloud infrastructure.",
+                "order": 1
+            },
+            {
+                "technology": "System Design & Cloud Architecture",
+                "why": "Deepening knowledge of scalable distributed systems, caching strategies, and database indexing.",
+                "progress": "Ongoing",
+                "next_goal": "Design high-availability full-stack application blueprints.",
+                "order": 2
+            }
+        ]
+        for e in exploring_data:
+            CurrentlyExploring.objects.create(**e)
+        self.stdout.write(self.style.SUCCESS("Cleaned and Seeded Currently Exploring"))
+
+        # 7. Experience
+        Experience.objects.update_or_create(
+            company="Softpro India Computer Technologies Pvt Ltd",
+            role="Django Full Stack Developer – Summer Training",
+            defaults={
+                "duration": "Sep 2024 – Oct 2024",
+                "location": "Lucknow, India / Hybrid",
+                "description": "Intensive summer training and development program focusing on building robust full-stack web applications with Python and Django.",
+                "responsibilities": (
+                    "Developed Django-based applications\n"
+                    "Improved UI/UX\n"
+                    "Implemented responsive web pages using HTML, CSS, JavaScript and Bootstrap"
+                ),
+                "technologies": "Django, Python, HTML, CSS, JavaScript, Bootstrap, SQLite",
+                "achievements": "Engineered responsive Django web applications and optimized interface performance across devices.",
+                "order": 1,
+            }
+        )
+        self.stdout.write(self.style.SUCCESS("Seeded Experience"))
+
+        # 8. Projects
+        # Remove any legacy slug
+        Project.objects.filter(slug="school-erp-institutional-management-platform").delete()
+
+        Project.objects.update_or_create(
+            slug="disaster-prediction-and-awareness-system",
+            defaults={
+                "title": "Disaster Prediction and Awareness System",
+                "category": "aiml",
+                "category_label": "AI / ML & Climate",
+                "short_description": "Machine-learning based system for predicting flood and cyclone risks using historical and real-time weather data.",
+                "problem": "Natural calamities such as floods and cyclones inflict immense loss on human lives and infrastructure due to delayed meteorological alerts and fragmented warning distribution.",
+                "idea": "Leverage supervised machine learning models to analyze multi-variable atmospheric data, identify dangerous patterns, and generate rapid early warnings for vulnerable areas.",
+                "solution": "An intelligent predictive system that inputs atmospheric parameters, calculates disaster risk probabilities, classifies incident severity, and surfaces real-time early alerts.",
+                "architecture": "Meteorological Data Ingestion -> Feature Cleaning & Normalization -> Random Forest & Gradient Boosting Classifier Models -> Probability & Severity Assessment Engine -> Web-based Warning Dashboard.",
+                "technologies": "Python, Random Forest, Gradient Boosting, NumPy, Pandas, Scikit-learn",
+                "features": (
+                    "Disaster probability prediction\n"
+                    "Severity prediction\n"
+                    "Weather data analysis\n"
+                    "Early warning alerts"
+                ),
+                "data_analyzed": (
+                    "Rainfall\n"
+                    "Humidity\n"
+                    "Temperature\n"
+                    "Wind Speed\n"
+                    "Pressure"
+                ),
+                "implementation": "Processed meteorological records with NumPy and Pandas. Implemented and benchmarked Random Forest and Gradient Boosting algorithms to optimize classification recall and prevent false negatives in danger alerts.",
+                "challenges": "Handling imbalanced historical disaster event records and non-linear interactions across atmospheric conditions.",
+                "results": "Delivered dependable disaster risk categorization with high sensitivity to extreme weather indicators.",
+                "learnings": "Gained deep understanding of machine learning ensemble techniques, climate feature engineering, and designing responsive risk alerts.",
+                "live_demo_url": "",
+                "github_url": "https://github.com/Abhi2701singh/ML",
+                "is_featured": True,
+                "order": 1,
+            }
+        )
+
+        Project.objects.update_or_create(
+            slug="edumanage-multi-school-erp",
+            defaults={
+                "title": "EduManage – Multi-School ERP Platform",
+                "category": "django",
+                "category_label": "Django Multi-School ERP",
+                "short_description": "Comprehensive multi-school ERP management system deployed on Cloudflare with admissions, attendance, fees, examinations, and role-based portals.",
+                "problem": "Managing educational institutions involves complex logistical overhead—fragmented student records, paper attendance, slow fee reconciliation, and disconnected portals for administrators, teachers, students, and parents.",
+                "idea": "Develop an all-in-one multi-tenant School ERP architecture that unifies schools, academics, attendance, examinations, homework, and fee processing under a single high-performance web platform.",
+                "solution": "Built EduManage with Django and modular apps (Schools, Students, Teachers, Academics, Attendance, Fees, Examinations, Homework, Dashboard), equipped with multi-school tenancy, secure role authentication, and deployed to Cloudflare Pages.",
+                "architecture": "Django Modular Architecture (10+ Specialized Domain Apps: Schools, Accounts, Students, Teachers, Academics, Attendance, Fees, Examinations, Homework, Dashboard) -> Relational Database ORM -> Multi-School RBAC Middleware -> Cloudflare Tunnel / Pages Deployment.",
+                "technologies": "Django, Python, HTML5, CSS3, Bootstrap 5, JavaScript, SQLite / MySQL, Cloudflare Pages, Cloudflare Tunnel",
+                "features": (
+                    "Multi-School Management & Central Admin Dashboard\n"
+                    "Student Information System (SIS) & Admission Workflows\n"
+                    "Teacher & Faculty Profile Portals\n"
+                    "Daily Attendance Tracking with Real-Time Analytics\n"
+                    "Fee Billing, Invoicing & Digital Receipt Generation\n"
+                    "Examination Schedules, Marks Entry & Automated Report Cards\n"
+                    "Homework & Assignment Submission Management\n"
+                    "Role-Based Access Control (Admin, Teacher, Student, Parent)"
+                ),
+                "data_analyzed": (
+                    "Multi-School Enrollment Statistics\n"
+                    "Attendance Rates & Absenteeism Trends\n"
+                    "Fee Collections & Outstanding Balances\n"
+                    "Examination Performance & Grade Distributions"
+                ),
+                "implementation": "Structured 10 decoupled Django applications with clean foreign-key relationships, custom dashboard analytics, session-based role authorization, and Cloudflare Pages serverless edge tunnel integration.",
+                "challenges": "Enforcing multi-school data isolation, managing cross-app model dependencies, and architecting a seamless build and tunnel pipeline for Cloudflare Pages.",
+                "results": "Delivered a fully responsive, enterprise-grade multi-school platform with zero downtime, instant load times on Cloudflare Pages, and centralized management across departments.",
+                "learnings": "Mastered large-scale modular Django design, enterprise multi-tenant database modeling, Cloudflare Pages deployment workflows, and building production-ready ERP portals.",
+                "live_demo_url": "https://edumanage-school-erp.pages.dev",
+                "github_url": "https://github.com/Abhi2701singh/school-erp",
+                "is_featured": True,
+                "order": 2,
+            }
+        )
+
+        Project.objects.update_or_create(
+            slug="3d-temple-run-relic-odyssey",
+            defaults={
+                "title": "3D Temple Run: Relic Odyssey",
+                "category": "game",
+                "category_label": "3D WebGL & Game Dev",
+                "short_description": "Next-generation 3D ancient jungle endless runner game built with Three.js (WebGL) and procedural Web Audio API.",
+                "problem": "High-performance 3D web games often suffer from heavy asset bundles, slow load times on mobile, sluggish controls, and external audio file lag.",
+                "idea": "Build a zero-dependency, lightweight 3D endless runner running at 60 FPS in any browser with procedural audio synthesis and progressive biome shifts.",
+                "solution": "Developed a complete 3D endless runner utilizing Three.js featuring 5 dynamic biomes, procedural obstacle generation, 3-lane physics, character unlocks, and real-time audio synthesis.",
+                "architecture": "Three.js Render Loop -> Procedural Biome & Obstacle Generator -> Raycasting Hitbox Collision Engine -> Web Audio API Sound Synthesizer -> Touch/Keyboard Event Listeners -> LocalStorage High-Score Tracker.",
+                "technologies": "JavaScript (ES6+), Three.js, WebGL, Web Audio API, HTML5 Canvas, CSS3, Cloudflare Pages",
+                "features": (
+                    "5 Dynamic Biomes (Emerald Jungle, Lost Temple, Crystal Cave, Lava Ruins, Sky Bridge)\n"
+                    "Procedural Web Audio Engine Generating Real-Time Percussion & Synths\n"
+                    "Smooth Jumping, Sliding & 3-Lane Switching Physics\n"
+                    "Responsive Touch Swipe Gestures & Keyboard Controls\n"
+                    "Collectible Engine with Magnetic Coins & Ruby Gems\n"
+                    "Shop System with 5 Characters & 3 Companion Pets"
+                ),
+                "data_analyzed": (
+                    "Distance Run\n"
+                    "Coins Collected\n"
+                    "Ruby Gems Picked\n"
+                    "FPS Performance Benchmarks\n"
+                    "Collision Hitbox Accuracy"
+                ),
+                "implementation": "Constructed procedural 3D obstacle meshes, dynamic atmospheric fog transitions, raycast collision detection, and zero-MP3 code-synthesized audio using Web Audio oscillators.",
+                "challenges": "Maintaining 60 FPS frame rates on low-end mobile devices while rendering multi-light scenes, dynamic shadows, and particle effects.",
+                "results": "Delivered a fluid, zero-install 3D gaming experience deployed globally on Cloudflare Pages with instantaneous initial load times.",
+                "learnings": "Mastered 3D scene graphs, procedural mesh generation, WebGL rendering loops, audio synthesis, and mobile touch gesture optimization.",
+                "live_demo_url": "https://3d-temple-run.pages.dev",
+                "github_url": "https://github.com/Abhi2701singh/temple_run_game",
+                "is_featured": True,
+                "order": 3,
+            }
+        )
+
+        Project.objects.update_or_create(
+            slug="studymate-notes-sharing-website",
+            defaults={
+                "title": "StudyMate – Notes Sharing Website",
+                "category": "django",
+                "category_label": "Django Full-Stack",
+                "short_description": "A web platform for sharing and managing engineering notes.",
+                "problem": "Engineering students often face difficulties finding verified, organized study materials and lecture notes across various semesters and academic subjects.",
+                "idea": "Create a unified, community-driven academic portal where students and instructors can systematically upload, discover, and download quality lecture notes.",
+                "solution": "A robust Django-powered web portal providing authenticated access, organized academic hierarchies, search capabilities, and reliable document distribution.",
+                "architecture": "Django MVC Architecture -> Relational ORM Models (Subject, Semester, User, Document) -> Role-Based Auth Middleware -> Responsive Bootstrap Templates & Static File Pipeline.",
+                "technologies": "Django, HTML, CSS, Bootstrap, Database (SQLite / MySQL), Python",
+                "features": (
+                    "Secure authentication\n"
+                    "Admin-based content management\n"
+                    "Responsive interface\n"
+                    "Note upload\n"
+                    "Note download\n"
+                    "Categorized notes"
+                ),
+                "data_analyzed": "",
+                "implementation": "Configured custom Django user models, file upload verification endpoints, and categorized document filters with an administrative review portal.",
+                "challenges": "Handling secure file uploads, preventing unverified file formats, and designing a lightweight, fast-loading responsive UI for mobile devices.",
+                "results": "Created an intuitive, responsive academic platform streamlining resource discovery for students.",
+                "learnings": "Mastered Django's file handling mechanisms, security best practices, model relationships, and production UI styling.",
+                "live_demo_url": "",
+                "github_url": "https://github.com/Abhi2701singh/StudyMate",
+                "is_featured": True,
+                "order": 4,
+            }
+        )
+        self.stdout.write(self.style.SUCCESS("Seeded Featured Projects"))
+
+        # 9. Education
+        edu_data = [
+            {
+                "degree": "B.Tech in Computer Science & Engineering",
+                "institution": "United Institute of Technology, Prayagraj",
+                "period": "Sep 2022 – June 2026",
+                "score": "CGPA: 7.4",
+                "relevant_coursework": "Data Structures & Algorithms, Object-Oriented Programming (OOP), Database Management Systems (DBMS), Operating Systems, Computer Networks, Software Engineering, Web Technologies",
+                "order": 1
+            },
+            {
+                "degree": "Intermediate – Class XII, Science",
+                "institution": "PN National Public School",
+                "period": "Apr 2021 – Mar 2022",
+                "score": "77%",
+                "relevant_coursework": "Physics, Chemistry, Mathematics, Computer Science",
+                "order": 2
+            },
+            {
+                "degree": "High School – Class X",
+                "institution": "PN National Public School",
+                "period": "Apr 2019 – Mar 2020",
+                "score": "66%",
+                "relevant_coursework": "Mathematics, Science, Social Science, English, Hindi",
+                "order": 3
+            },
+        ]
+        for e in edu_data:
+            Education.objects.update_or_create(degree=e["degree"], institution=e["institution"], defaults=e)
+        self.stdout.write(self.style.SUCCESS("Seeded Education"))
+
+        # 10. Achievements (Real achievements based on verified hackathons & training)
+        Achievement.objects.all().delete()
+        achievements_data = [
+            {
+                "title": "🏆 UHack Innovation Technologist",
+                "category": "Hackathon",
+                "description": "Participated in high-intensity 24-hour hackathon sprint architecting prototype solutions under tight time constraints.",
+                "icon": "trophy",
+                "date": "2024",
+                "order": 1
+            },
+            {
+                "title": "🥇 Hack2Skill – Google Developers / GDG",
+                "category": "Competition",
+                "description": "Engaged in Google Developer Groups collaborative sprint solving real-world algorithmic and software challenges.",
+                "icon": "award",
+                "date": "2024",
+                "order": 2
+            },
+            {
+                "title": "🚀 Softpro Full-Stack Training Completion",
+                "category": "Project",
+                "description": "Successfully engineered and deployed full-stack Django web applications and interactive interfaces during summer training.",
+                "icon": "rocket",
+                "date": "2024",
+                "order": 3
+            },
+            {
+                "title": "⭐ IBM SkillsBuild AI Honor",
+                "category": "Certification",
+                "description": "Achieved Grade A+ in Artificial Intelligence program covering foundational ML algorithms and data pipelines.",
+                "icon": "star",
+                "date": "2024",
+                "order": 4
+            },
+        ]
+        for a in achievements_data:
+            Achievement.objects.create(**a)
+        self.stdout.write(self.style.SUCCESS("Cleaned and Seeded Achievements"))
+
+        # 11. Certifications
+        Certification.objects.all().delete()
+        certifications_data = [
+            {
+                "title": "Django Web Development – Self Paced",
+                "organization": "GeeksforGeeks",
+                "issue_date": "Dec 2024",
+                "grade_or_type": "Course Completion (CEO Sandeep Jain)",
+                "credential_id": "GFG-DJANGO-2024",
+                "verification_url": "https://media.geeksforgeeks.org/courses/certificates/5c33e960633f6b520bbaa27a1cd28835.pdf",
+                "certificate_file": "certifications/django_web_development_geeksforgeeks.pdf",
+                "icon": "code-2",
+                "order": 1
+            },
+            {
+                "title": "100 Days of Interview Puzzles – Skill Up",
+                "organization": "GeeksforGeeks (Nation SkillUp)",
+                "issue_date": "Nov 2024",
+                "grade_or_type": "Dedication & Consistency Award",
+                "credential_id": "GFG-PUZZLE-100D",
+                "verification_url": "",
+                "certificate_file": "certifications/100_days_interview_puzzles_geeksforgeeks.pdf",
+                "icon": "award",
+                "order": 2
+            },
+            {
+                "title": "U HACK 3.0 Ideathon – High Flyer",
+                "organization": "Institution's Innovation Council, Technovators & IEEE UCER",
+                "issue_date": "Aug 2024 – Sep 2024",
+                "grade_or_type": "Certificate of Participation & Innovation",
+                "credential_id": "UHK03159",
+                "verification_url": "",
+                "certificate_file": "certifications/uhack_3_0_participation_certificate.pdf",
+                "icon": "zap",
+                "order": 3
+            },
+            {
+                "title": "Artificial Intelligence",
+                "organization": "IBM SkillsBuild",
+                "issue_date": "2024",
+                "grade_or_type": "Grade A+",
+                "credential_id": "IBM-SB-AI",
+                "verification_url": "",
+                "icon": "cpu",
+                "order": 4
+            },
+            {
+                "title": "Certificate of Participation",
+                "organization": "Hack2Skill – Google Developers / GDG",
+                "issue_date": "2024",
+                "grade_or_type": "Google Developers Participation",
+                "credential_id": "GDG-H2S",
+                "verification_url": "",
+                "icon": "terminal",
+                "order": 5
+            },
+            {
+                "title": "Django Full Stack Developer – Summer Training",
+                "organization": "Softpro India Computer Technologies Pvt Ltd",
+                "issue_date": "Sep 2024 – Oct 2024",
+                "grade_or_type": "Summer Internship",
+                "credential_id": "SP-INT-2024",
+                "verification_url": "",
+                "icon": "briefcase",
+                "order": 6
+            },
+            {
+                "title": "IoT Workshop",
+                "organization": "IoT Technical Forum",
+                "issue_date": "2023",
+                "grade_or_type": "Certificate of Completion",
+                "credential_id": "IOT-WS",
+                "verification_url": "",
+                "icon": "radio",
+                "order": 7
+            },
+        ]
+        for c in certifications_data:
+            Certification.objects.create(**c)
+        self.stdout.write(self.style.SUCCESS("Cleaned and Seeded Certifications"))
+
+        # 12. Journey Milestones (Real timeline)
+        JourneyMilestone.objects.all().delete()
+        milestones_data = [
+            {"year": "2021", "title": "Started Coding", "description": "Began exploring programming logic, algorithmic thinking, and Python fundamentals.", "icon": "terminal", "order": 1},
+            {"year": "2022", "title": "Joined B.Tech in CSE", "description": "Commenced Computer Science & Engineering degree at United Institute of Technology, Prayagraj.", "icon": "code", "order": 2},
+            {"year": "2023", "title": "Discovered Django & Web Architecture", "description": "Started building dynamic full-stack web applications and relational databases.", "icon": "layers", "order": 3},
+            {"year": "2024", "title": "First Hackathons (UHack & GDG)", "description": "Competed in team-driven hackathon sprints building rapid, innovative prototypes.", "icon": "zap", "order": 4},
+            {"year": "Sep 2024", "title": "Softpro Summer Internship", "description": "Completed intensive Django Full Stack Developer training and applied software development at Softpro India.", "icon": "briefcase", "order": 5},
+            {"year": "2024", "title": "Major Projects Engineered", "description": "Architected Disaster Prediction and Awareness System with machine learning, alongside StudyMate platform.", "icon": "rocket", "order": 6},
+            {"year": "2025 – 2026", "title": "Next Chapter", "description": "Advancing full-stack system architecture, scalable web technologies, and high-impact engineering solutions.", "icon": "sparkles", "order": 7},
+        ]
+        for m in milestones_data:
+            JourneyMilestone.objects.create(**m)
+        self.stdout.write(self.style.SUCCESS("Cleaned and Seeded Journey Milestones"))
+
+        # 13. Hobbies (Real descriptions, empty ones hidden)
+        Hobby.objects.all().delete()
+        hobbies_data = [
+            {"name": "💻 Coding", "description": "Exploring open-source repositories, building side utilities, and practicing algorithm problems.", "icon": "code", "order": 1},
+            {"name": "🎮 Gaming", "description": "Strategy and immersive gaming that hones decision making and focus.", "icon": "gamepad-2", "order": 2},
+            {"name": "📚 Reading", "description": "Technology articles, software engineering architectures, and self-improvement books.", "icon": "book-open", "order": 3},
+            {"name": "🎵 Music", "description": "Coding playlists and ambient soundtracks that power focus.", "icon": "music", "order": 4},
+            {"name": "🏏 Sports", "description": "Cricket, outdoor fitness, and active sportsmanship that foster team spirit.", "icon": "activity", "order": 5},
+            {"name": "📸 Photography", "description": "", "icon": "camera", "order": 6},
+            {"name": "✈️ Travel", "description": "", "icon": "plane", "order": 7},
+            {"name": "🎨 Creativity", "description": "", "icon": "palette", "order": 8},
+        ]
+        for h in hobbies_data:
+            Hobby.objects.create(**h)
+        self.stdout.write(self.style.SUCCESS("Cleaned and Seeded Hobbies"))
+
+        # 14. Values
+        values_data = [
+            {"title": "Learning", "description": "Always eager to absorb new concepts, master frameworks, and adapt to modern paradigms.", "icon": "book-marked", "order": 1},
+            {"title": "Consistency", "description": "Showing up every day with disciplined coding habits, thoughtful iterations, and attention to detail.", "icon": "clock", "order": 2},
+            {"title": "Creativity", "description": "Finding elegant, intuitive solutions to intricate engineering and user experience challenges.", "icon": "lightbulb", "order": 3},
+            {"title": "Problem Solving", "description": "Tackling difficult bottlenecks by isolating root causes and architecting robust remedies.", "icon": "puzzle", "order": 4},
+            {"title": "Teamwork", "description": "Believing that great software is built through open discussion, mutual respect, and shared goals.", "icon": "users", "order": 5},
+            {"title": "Growth", "description": "Continuously raising personal standards and using constructive feedback to level up.", "icon": "trending-up", "order": 6},
+        ]
+        for v in values_data:
+            Value.objects.update_or_create(title=v["title"], defaults=v)
+        self.stdout.write(self.style.SUCCESS("Seeded Values"))
+
+        # 15. Delete Dummy Testimonials (No demo testimonials)
+        Testimonial.objects.filter(person_name__icontains="[").delete()
+        self.stdout.write(self.style.SUCCESS("Removed dummy testimonials"))
+
+        self.stdout.write(self.style.SUCCESS("All demo data removed and portfolio updated with authentic content!"))

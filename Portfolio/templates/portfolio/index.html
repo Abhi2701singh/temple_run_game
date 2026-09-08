@@ -1,0 +1,1123 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- ====================================================
+     1. HERO SECTION
+==================================================== -->
+<section id="hero" class="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-8 overflow-hidden">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6 text-left">
+            <!-- Status Badge -->
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#141a24] border border-purple-500/30 text-xs text-purple-300 shadow-inner">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="font-mono">{{ profile.availability|default:"Available for Opportunities" }}</span>
+            </div>
+
+            <!-- Main Heading & Roles -->
+            <div class="space-y-2">
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                    {{ profile.hero_greeting|default:"Hi, I'm Abhinav Singh 👋" }}
+                </h1>
+                <h2 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-purple-400 via-indigo-300 to-pink-400 bg-clip-text text-transparent font-mono">
+                    {{ profile.hero_tagline|default:"Python Full-Stack Developer" }}
+                </h2>
+                <p class="text-xs sm:text-sm font-mono text-purple-400/90 tracking-wide">
+                    {{ profile.roles }}
+                </p>
+            </div>
+
+            <!-- Short Introduction -->
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-light">
+                {{ profile.hero_intro }}
+            </p>
+
+            <!-- CTA Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="#projects" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white font-semibold text-sm hover:opacity-95 shadow-lg shadow-purple-600/30 hover:shadow-purple-600/50 hover:-translate-y-0.5 transition-all flex items-center space-x-2 group">
+                    <span>View My Projects</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#resume" class="px-6 py-3 rounded-xl bg-[#141a24] hover:bg-[#1e2638] text-slate-200 font-semibold text-sm border border-white/10 hover:border-purple-500/40 hover:-translate-y-0.5 transition-all flex items-center space-x-2">
+                    <i data-lucide="file-down" class="w-4 h-4 text-purple-400"></i>
+                    <span>Download Resume</span>
+                </a>
+            </div>
+
+            <!-- Secondary Links -->
+            <div class="flex items-center space-x-6 pt-4 text-slate-400 text-sm">
+                <span class="text-xs font-mono uppercase tracking-widest text-slate-500">Connect:</span>
+                <a href="{{ profile.github_url }}" target="_blank" class="hover:text-purple-400 flex items-center space-x-1.5 transition-colors">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span class="text-xs font-mono">GitHub</span>
+                </a>
+                <a href="{{ profile.linkedin_url }}" target="_blank" class="hover:text-purple-400 flex items-center space-x-1.5 transition-colors">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                    <span class="text-xs font-mono">LinkedIn</span>
+                </a>
+                <a href="mailto:{{ profile.email }}" class="hover:text-purple-400 flex items-center space-x-1.5 transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span class="text-xs font-mono">Email</span>
+                </a>
+                <a href="#contact" class="hover:text-emerald-400 flex items-center space-x-1.5 transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="text-xs font-mono">WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Hero Visual: 3D Developer Workspace Card -->
+        <div class="lg:col-span-5 flex justify-center relative">
+            <!-- Floating Decorative Badges -->
+            <div class="absolute -top-6 -left-4 z-20 bg-[#141a24]/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-purple-500/30 shadow-xl flex items-center space-x-2 animate-float-slow">
+                <span class="text-lg">🐍</span>
+                <div>
+                    <div class="text-[10px] text-slate-400 font-mono">Backend Core</div>
+                    <div class="text-xs font-bold text-white">Python & Django</div>
+                </div>
+            </div>
+
+            <div class="absolute -bottom-6 -right-2 z-20 bg-[#141a24]/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-indigo-500/30 shadow-xl flex items-center space-x-2 animate-float-slow" style="animation-delay: 2s;">
+                <span class="text-lg">⚡</span>
+                <div>
+                    <div class="text-[10px] text-slate-400 font-mono">Architecture</div>
+                    <div class="text-xs font-bold text-white">Clean & Scalable</div>
+                </div>
+            </div>
+
+            <!-- Code Visual Window Frame -->
+            <div class="w-full max-w-md bg-[#0b0e14]/90 backdrop-blur-xl rounded-2xl border border-white/10 shadow-2xl shadow-purple-950/40 p-5 space-y-4 hover:border-purple-500/40 transition-all duration-300 transform hover:-translate-y-1">
+                <!-- Window Buttons -->
+                <div class="flex items-center justify-between border-b border-white/5 pb-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400">developer_profile.py</span>
+                    <span class="text-[10px] font-mono text-purple-400 px-1.5 py-0.5 rounded bg-purple-500/10">UTF-8</span>
+                </div>
+
+                <!-- Code Editor Lines -->
+                <div class="font-mono text-xs leading-relaxed space-y-1 select-none">
+                    <div class="text-purple-400"><span class="text-indigo-400">class</span> <span class="text-yellow-300">SoftwareEngineer</span>:</div>
+                    <div class="pl-4 text-slate-400"><span class="text-indigo-400">def</span> <span class="text-blue-400">__init__</span>(self):</div>
+                    <div class="pl-8 text-slate-300">self.name = <span class="text-emerald-300">"{{ profile.name }}"</span></div>
+                    <div class="pl-8 text-slate-300">self.focus = [<span class="text-emerald-300">"Python"</span>, <span class="text-emerald-300">"Django"</span>, <span class="text-emerald-300">"ML"</span>]</div>
+                    <div class="pl-8 text-slate-300">self.mindset = <span class="text-emerald-300">"Problem Solver"</span></div>
+                    <div class="pl-8 text-slate-300">self.available = <span class="text-purple-300">True</span></div>
+                    <div class="pt-2 pl-4 text-slate-400"><span class="text-indigo-400">def</span> <span class="text-blue-400">build_impactful_solutions</span>(self):</div>
+                    <div class="pl-8 text-slate-400"><span class="text-slate-500"># Engineering resilient software</span></div>
+                    <div class="pl-8 text-slate-300"><span class="text-indigo-400">return</span> <span class="text-amber-300">"Clean Code & High Performance"</span></div>
+                </div>
+
+                <!-- Interactive Mini Terminal in Code Card -->
+                <div class="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                    <span class="text-emerald-400 flex items-center space-x-1">
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <span>Tests Passing: 100%</span>
+                    </span>
+                    <span class="text-slate-500">Django 4.2+</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     2. QUICK INTRO / STATS SECTION
+==================================================== -->
+<section id="stats" class="py-12 px-4 sm:px-8 border-y border-white/5 bg-[#0a0d14]/70 relative">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+        {% for s in stats %}
+        <div class="p-6 rounded-2xl bg-[#0e131d]/60 border border-white/5 hover:border-purple-500/30 transition-all duration-300 group hover:-translate-y-1">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight group-hover:text-purple-300 transition-colors">
+                    {{ s.value }}{{ s.suffix }}
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="{{ s.icon }}" class="w-5 h-5"></i>
+                </div>
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider font-mono">
+                {{ s.label }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ====================================================
+     3. ABOUT ME SECTION
+==================================================== -->
+<section id="about" class="py-24 px-4 sm:px-8 relative">
+    <div class="max-w-7xl mx-auto space-y-16">
+        <!-- Section Header -->
+        <div class="space-y-2 text-center max-w-2xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                About Me
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                {{ profile.about_title|default:"More Than Just Code." }}
+            </h2>
+            <p class="text-slate-400 text-sm">A glimpse into my background, motivation, and technical trajectory.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Left: Editorial Storytelling -->
+            <div class="lg:col-span-7 space-y-6 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <!-- Introduction -->
+                <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 space-y-2">
+                    <div class="text-xs font-mono uppercase text-purple-400 tracking-wider font-semibold">Introduction</div>
+                    <p class="text-slate-200">{{ profile.about_intro|linebreaksbr }}</p>
+                </div>
+
+                <!-- Development Journey -->
+                <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 space-y-2">
+                    <div class="text-xs font-mono uppercase text-indigo-400 tracking-wider font-semibold">Development Journey</div>
+                    <p class="text-slate-200">{{ profile.about_journey|linebreaksbr }}</p>
+                </div>
+
+                <!-- Motivation -->
+                <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 space-y-2">
+                    <div class="text-xs font-mono uppercase text-pink-400 tracking-wider font-semibold">What Motivates Me</div>
+                    <p class="text-slate-200">{{ profile.about_motivation|linebreaksbr }}</p>
+                </div>
+            </div>
+
+            <!-- Right: Personal Information Card -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="p-6 sm:p-8 rounded-2xl bg-[#0c1017]/90 border border-purple-500/30 shadow-2xl shadow-purple-950/30 relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-32 h-32 bg-purple-600/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <!-- Profile Image / Avatar Placeholder -->
+                    <div class="flex items-center space-x-4 pb-6 border-b border-white/10">
+                        <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 p-[2px] shadow-lg">
+                            {% if profile.profile_image %}
+                            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="w-full h-full object-cover rounded-[14px]">
+                            {% else %}
+                            <div class="w-full h-full bg-[#141a24] rounded-[14px] flex items-center justify-center font-mono font-bold text-xl text-purple-300">
+                                AS
+                            </div>
+                            {% endif %}
+                            <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-[#0c1017]" title="Available"></span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">{{ profile.name }}</h3>
+                            <p class="text-xs font-mono text-purple-400">Software Developer</p>
+                            <p class="text-[11px] text-slate-400">United Institute of Technology</p>
+                        </div>
+                    </div>
+
+                    <!-- Information Fields -->
+                    <div class="pt-6 space-y-4 text-xs">
+                        <div>
+                            <span class="text-slate-500 font-mono block uppercase text-[10px]">Location:</span>
+                            <span class="text-slate-200 font-medium">{{ profile.location }}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-mono block uppercase text-[10px]">Current Role:</span>
+                            <span class="text-slate-200 font-medium">{{ profile.current_role }}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-mono block uppercase text-[10px]">Availability:</span>
+                            <span class="text-emerald-400 font-medium">{{ profile.availability }}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-mono block uppercase text-[10px]">Interests:</span>
+                            <span class="text-slate-200 font-medium">{{ profile.interests }}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-mono block uppercase text-[10px]">Email:</span>
+                            <a href="mailto:{{ profile.email }}" class="text-purple-400 hover:underline">{{ profile.email }}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     4. MY PHILOSOPHY ("HOW I THINK")
+==================================================== -->
+<section id="philosophy" class="py-20 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                Core Philosophy
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                How I Think
+            </h2>
+            <p class="text-slate-400 text-sm">The mindset guiding how I engineer software and solve real-world problems.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for p in philosophies %}
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 hover:bg-[#121824] transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 group-hover:bg-purple-500/20 text-purple-400 flex items-center justify-center transition-colors">
+                        <i data-lucide="{{ p.icon }}" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
+                        {{ p.title }}
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        {{ p.description }}
+                    </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-white/5 text-[11px] font-mono text-purple-400/80 uppercase">
+                    Pillar #0{{ forloop.counter }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     5. TECH STACK & SKILLS
+==================================================== -->
+<section id="skills" class="py-24 px-4 sm:px-8 relative">
+    <div class="max-w-7xl mx-auto space-y-16">
+        <div class="space-y-2 text-center max-w-2xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Technical Expertise
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Tech Stack & Tools
+            </h2>
+            <p class="text-slate-400 text-sm">Verified technologies from real project development and academic study.</p>
+        </div>
+
+        <!-- Categories & Interactive Skill Cards -->
+        <div class="space-y-10">
+            {% for cat in skill_categories %}
+            <div class="space-y-4">
+                <h3 class="text-sm font-mono font-bold text-purple-400 uppercase tracking-wider flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                    <span>{{ cat.name }}</span>
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                    {% for skill in cat.skills.all %}
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">{{ skill.name }}</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                {{ skill.level }}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            {{ skill.description }}
+                        </p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- "Currently Learning" Sub-Section -->
+        <div class="p-8 rounded-2xl bg-gradient-to-r from-purple-950/20 via-[#0c1017] to-indigo-950/20 border border-purple-500/20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-purple-400"></i>
+                        <span>Currently Exploring / Learning</span>
+                    </h3>
+                    <p class="text-xs text-slate-400">Skills and technologies actively expanding into next.</p>
+                </div>
+                <span class="text-[11px] font-mono text-purple-300 bg-purple-500/10 px-2.5 py-1 rounded-full border border-purple-500/30">
+                    Active Horizon
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {% for exp in currently_exploring %}
+                <div class="p-5 rounded-xl bg-[#141a24]/80 border border-white/5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-sm text-white font-mono">{{ exp.technology }}</h4>
+                        <span class="text-[10px] font-mono text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10">{{ exp.progress }}</span>
+                    </div>
+                    <div class="text-xs text-slate-300 space-y-1">
+                        <div><span class="text-slate-500 uppercase text-[10px] font-mono block">Why:</span> {{ exp.why }}</div>
+                        <div class="pt-1"><span class="text-slate-500 uppercase text-[10px] font-mono block">Next Goal:</span> {{ exp.next_goal }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     6. EXPERIENCE SECTION
+==================================================== -->
+<section id="experience" class="py-24 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-5xl mx-auto space-y-16">
+        <div class="space-y-2 text-center max-w-2xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                Career & Internship
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Work Experience
+            </h2>
+            <p class="text-slate-400 text-sm">Practical engineering training and real-world development.</p>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative pl-6 sm:pl-10 space-y-12 before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-purple-500 before:via-indigo-500 before:to-transparent">
+            {% for exp in experiences %}
+            <div class="relative space-y-3 group">
+                <!-- Timeline Dot -->
+                <div class="absolute -left-[27px] sm:-left-[35px] top-1.5 w-5 h-5 rounded-full bg-[#0c1017] border-2 border-purple-500 group-hover:border-purple-300 group-hover:scale-125 transition-all flex items-center justify-center">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                </div>
+
+                <div class="p-6 sm:p-8 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 shadow-xl space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">{{ exp.role }}</h3>
+                            <h4 class="text-sm font-semibold text-purple-400 font-mono">{{ exp.company }}</h4>
+                        </div>
+                        <div class="text-right sm:text-right">
+                            <span class="text-xs font-mono text-slate-300 px-3 py-1 rounded-full bg-white/5 border border-white/10 block sm:inline-block">
+                                {{ exp.duration }}
+                            </span>
+                            <span class="text-[11px] text-slate-500 block mt-1">{{ exp.location }}</span>
+                        </div>
+                    </div>
+
+                    {% if exp.description %}
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{{ exp.description }}</p>
+                    {% endif %}
+
+                    <!-- Key Responsibilities -->
+                    <div class="space-y-2 pt-1">
+                        <span class="text-xs font-mono uppercase text-slate-400 font-semibold tracking-wider">Key Responsibilities & Highlights:</span>
+                        <ul class="space-y-1.5 text-xs text-slate-300">
+                            {% for resp in exp.get_responsibilities_list %}
+                            <li class="flex items-start space-x-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5"></i>
+                                <span>{{ resp }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <!-- Tech Stack Tags -->
+                    <div class="pt-2 flex flex-wrap gap-2 items-center">
+                        <span class="text-[10px] font-mono text-slate-500 uppercase">Technologies:</span>
+                        {% for t in exp.get_tech_list %}
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            {{ t }}
+                        </span>
+                        {% endfor %}
+                    </div>
+
+                    {% if exp.achievements %}
+                    <div class="pt-2 text-xs text-slate-400">
+                        <span class="font-semibold text-slate-300">Achievements:</span> {{ exp.achievements }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- Add Experience Placeholder Hook -->
+            <div class="pt-4">
+                <a href="/admin/portfolio/experience/add/" target="_blank" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-dashed border-white/20 text-xs font-mono transition-colors">
+                    <i data-lucide="plus" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span>Add More Experience via Admin</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     7. FEATURED PROJECTS SECTION
+==================================================== -->
+<section id="projects" class="py-24 px-4 sm:px-8 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-3 text-center max-w-2xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Work & Creations
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Featured Projects
+            </h2>
+            <p class="text-slate-400 text-sm">Full-stack applications and predictive data models engineered with rigorous attention to detail.</p>
+        </div>
+
+        <!-- Project Filter Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-2" id="project-filter-container">
+            {% for cat in categories %}
+            <button data-filter="{{ cat.key }}" class="project-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all {% if forloop.first %}bg-purple-600 text-white shadow-md shadow-purple-600/30{% else %}bg-[#0c1017] text-slate-400 hover:text-white border border-white/5 hover:border-purple-500/30{% endif %}">
+                {{ cat.label }}
+            </button>
+            {% endfor %}
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+            {% for p in projects %}
+            <div class="project-item group rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 shadow-xl hover:-translate-y-1.5" data-category="{{ p.category }}">
+                <div class="space-y-5">
+                    <!-- Project Header -->
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-mono font-semibold uppercase px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            {{ p.category_label }}
+                        </span>
+                        <span class="text-xs font-mono text-slate-500">PROJECT 0{{ forloop.counter }}</span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-purple-300 transition-colors">
+                            {{ p.title }}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                            {{ p.short_description }}
+                        </p>
+                    </div>
+
+                    <!-- Key Features -->
+                    <div class="space-y-1.5 text-xs text-slate-300">
+                        <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Highlighted Features:</span>
+                        <ul class="space-y-1">
+                            {% for f in p.get_features_list|slice:":3" %}
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>{{ f }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <!-- Tech Stack Tags -->
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        {% for t in p.get_tech_list %}
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            {{ t }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Card Action Buttons -->
+                <div class="pt-6 mt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2">
+                        {% if p.live_demo_url %}
+                        <a href="{{ p.live_demo_url }}" target="_blank" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium flex items-center space-x-1 transition-colors">
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                            <span>Live Demo</span>
+                        </a>
+                        {% else %}
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 text-slate-500 text-xs font-mono cursor-not-allowed">
+                            Demo: Coming Soon
+                        </span>
+                        {% endif %}
+
+                        {% if p.github_url %}
+                        <a href="{{ p.github_url }}" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium flex items-center space-x-1 transition-colors">
+                            <i data-lucide="github" class="w-3 h-3"></i>
+                            <span>GitHub</span>
+                        </a>
+                        {% else %}
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 text-slate-500 text-xs font-mono cursor-not-allowed">
+                            Repo: Coming Soon
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Open Deep Case Study Modal Button -->
+                    <button data-project-slug="{{ p.slug }}" class="open-case-study-btn text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center space-x-1 hover:underline transition-colors">
+                        <span>Case Study</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- "+ Add More Projects" Card for Admin -->
+            <a href="/admin/portfolio/project/add/" target="_blank" class="rounded-2xl border-2 border-dashed border-white/10 hover:border-purple-500/40 p-8 flex flex-col items-center justify-center text-center space-y-3 group hover:bg-white/[0.02] transition-all">
+                <div class="w-12 h-12 rounded-full bg-purple-500/10 group-hover:bg-purple-500/20 text-purple-400 flex items-center justify-center transition-colors">
+                    <i data-lucide="plus" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white text-base group-hover:text-purple-300 transition-colors">+ Add More Projects</h3>
+                    <p class="text-xs text-slate-500 mt-1">Easily register new projects with complete case studies directly via Django Admin.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     8. EDUCATION SECTION
+==================================================== -->
+<section id="education" class="py-24 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-5xl mx-auto space-y-16">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Academic Background
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Education
+            </h2>
+            <p class="text-slate-400 text-sm">Formal foundation in Computer Science & Engineering.</p>
+        </div>
+
+        <div class="space-y-6">
+            {% for edu in education_list %}
+            <div class="p-6 sm:p-8 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 shadow-xl space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">{{ edu.degree }}</h3>
+                        <h4 class="text-sm font-semibold text-purple-400 font-mono">{{ edu.institution }}</h4>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <span class="text-xs font-mono text-slate-300 px-3 py-1 rounded-full bg-white/5 border border-white/10 inline-block">
+                            {{ edu.period }}
+                        </span>
+                        <span class="text-xs font-bold text-emerald-400 block mt-1 font-mono">{{ edu.score }}</span>
+                    </div>
+                </div>
+
+                {% if edu.relevant_coursework %}
+                <div class="pt-2 space-y-2">
+                    <span class="text-xs font-mono uppercase text-slate-400 font-semibold tracking-wider">Relevant Coursework:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        {% for c in edu.get_coursework_list %}
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            {{ c }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     9. ACHIEVEMENTS SECTION
+==================================================== -->
+<section id="achievements" class="py-20 px-4 sm:px-8 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                Milestones & Recognition
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Achievements
+            </h2>
+            <p class="text-slate-400 text-sm">Competitive coding, sprint breakthroughs, and recognitions.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for a in achievements %}
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="{{ a.icon }}" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-500">{{ a.date }}</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">{{ a.title }}</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">{{ a.description }}</p>
+                </div>
+                <div class="pt-3 mt-3 border-t border-white/5 text-[10px] font-mono text-purple-400 uppercase">
+                    {{ a.category }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     10. CERTIFICATIONS SECTION
+==================================================== -->
+<section id="certifications" class="py-24 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Credentials & Verification
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Certifications
+            </h2>
+            <p class="text-slate-400 text-sm">Verified professional courses, developer bootcamps, and hackathons.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for c in certifications %}
+            <div class="p-6 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between shadow-lg">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                            <i data-lucide="{{ c.icon }}" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-white/5">
+                            {{ c.issue_date }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                            {{ c.title }}
+                        </h3>
+                        <h4 class="text-xs font-mono text-purple-400 mt-0.5">{{ c.organization }}</h4>
+                    </div>
+
+                    {% if c.grade_or_type %}
+                    <div class="text-xs text-emerald-400 font-mono">
+                        {{ c.grade_or_type }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-400 text-[10px]">
+                        {% if c.credential_id %}ID: {{ c.credential_id }}{% else %}<span class="text-emerald-400">● Verified</span>{% endif %}
+                    </span>
+                    <div class="flex items-center space-x-3">
+                        {% if c.certificate_file %}
+                        <a href="{{ c.certificate_file.url }}" target="_blank" class="text-purple-400 hover:text-purple-300 flex items-center space-x-1" title="View Certificate Document">
+                            <span>View PDF</span>
+                            <i data-lucide="file-text" class="w-3 h-3"></i>
+                        </a>
+                        {% endif %}
+                        {% if c.verification_url %}
+                        <a href="{{ c.verification_url }}" target="_blank" class="text-indigo-400 hover:text-indigo-300 flex items-center space-x-1" title="Verify Online">
+                            <span>Verify</span>
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                        {% elif not c.certificate_file %}
+                        <span class="text-slate-400 text-[11px] flex items-center space-x-1">
+                            <i data-lucide="check-circle" class="w-3 h-3 text-emerald-400"></i>
+                            <span>Completed</span>
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     12. HOBBIES & INTERESTS ("BEYOND THE CODE")
+     IMPORTANT: Only shows hobbies that have a description!
+==================================================== -->
+{% if hobbies %}
+<section id="hobbies" class="py-20 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Personal Life
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Beyond the Code
+            </h2>
+            <p class="text-slate-400 text-sm">Activities and passions that spark creativity outside programming.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            {% for h in hobbies %}
+            <div class="p-5 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3 group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="{{ h.icon }}" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">{{ h.name }}</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">{{ h.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ====================================================
+     13. WHAT I VALUE
+==================================================== -->
+<section id="values" class="py-20 px-4 sm:px-8 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                Guiding Principles
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                What I Value
+            </h2>
+            <p class="text-slate-400 text-sm">Foundational values that drive my personal and professional growth.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for v in values %}
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-indigo-500/40 transition-all duration-300 group">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                        <i data-lucide="{{ v.icon }}" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">{{ v.title }}</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">{{ v.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     14. GITHUB / CODING ACTIVITY SECTION
+==================================================== -->
+<section id="github" class="py-20 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Open Source
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Developer & GitHub Activity
+            </h2>
+            <p class="text-slate-400 text-sm">Real-time developer profile & public repositories for <span class="font-mono text-purple-400 font-semibold">{{ profile.github_username|default:"Abhi2701Singh" }}</span>.</p>
+        </div>
+
+        <!-- GitHub Profile Card Widget -->
+        <div class="max-w-4xl mx-auto bg-[#0c1017]/90 rounded-2xl border border-white/10 p-6 sm:p-8 space-y-6 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
+                <div class="flex items-center space-x-4">
+                    <img id="github-avatar" src="https://github.com/identicons/{{ profile.github_username }}.png" alt="GitHub Profile" class="w-14 h-14 rounded-2xl border border-purple-500/30 object-cover">
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                            <span>Abhinav Singh</span>
+                            <span class="text-xs font-mono text-slate-400">(@<span id="github-user-span">{{ profile.github_username }}</span>)</span>
+                        </h3>
+                        <p id="github-bio" class="text-xs text-slate-400 mt-0.5">Python Full-Stack Developer | Software Developer</p>
+                    </div>
+                </div>
+                <a href="{{ profile.github_url }}" target="_blank" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center space-x-2 transition-all w-fit shadow-md shadow-purple-600/30">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span>Visit GitHub Profile</span>
+                </a>
+            </div>
+
+            <!-- GitHub Stats Grid -->
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                    <div id="github-repos-count" class="text-xl font-bold font-mono text-purple-400">Loading...</div>
+                    <div class="text-[10px] font-mono text-slate-500 uppercase mt-1">Repositories</div>
+                </div>
+                <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                    <div id="github-followers-count" class="text-xl font-bold font-mono text-indigo-400">Active</div>
+                    <div class="text-[10px] font-mono text-slate-500 uppercase mt-1">Followers</div>
+                </div>
+                <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                    <div class="text-xl font-bold font-mono text-emerald-400">Public</div>
+                    <div class="text-[10px] font-mono text-slate-500 uppercase mt-1">Status</div>
+                </div>
+            </div>
+
+            <!-- Public Repositories List -->
+            <div class="space-y-3 pt-2">
+                <h4 class="text-xs font-mono text-slate-400 uppercase tracking-wider font-semibold">Latest Repositories:</h4>
+                <div id="github-repos-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <!-- Populated dynamically via JS API -->
+                    <div class="p-3 rounded-lg bg-white/[0.02] border border-white/5 text-slate-400 font-mono text-[11px]">
+                        Connecting to GitHub API...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     15. RESUME SECTION
+==================================================== -->
+<section id="resume" class="py-24 px-4 sm:px-8 relative">
+    <div class="max-w-4xl mx-auto space-y-10 text-center">
+        <div class="space-y-2">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Curriculum Vitae
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Resume / CV
+            </h2>
+            <p class="text-slate-400 text-sm">Download or inspect my comprehensive engineering resume.</p>
+        </div>
+
+        <!-- Resume Preview Card -->
+        <div class="p-8 sm:p-10 rounded-2xl bg-[#0c1017]/90 border border-purple-500/30 shadow-2xl shadow-purple-950/30 space-y-6">
+            <div class="w-16 h-16 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto">
+                <i data-lucide="file-text" class="w-8 h-8"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-bold text-white">{{ profile.name }} – Resume</h3>
+                <p class="text-xs font-mono text-purple-400">Python Full-Stack Developer | Softpro Intern | B.Tech CSE</p>
+                <p class="text-xs text-slate-400 max-w-md mx-auto">
+                    Contains verified coursework, project architectures, technical toolkit, and internship credentials.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                {% if profile.resume_file %}
+                <a href="{{ profile.resume_file.url }}" target="_blank" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-xs flex items-center space-x-2 shadow-lg shadow-purple-600/30 hover:opacity-95 transition-all">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                    <span>View Resume</span>
+                </a>
+                <a href="{{ profile.resume_file.url }}" download class="px-6 py-3 rounded-xl bg-[#141a24] hover:bg-[#1e2638] text-slate-200 font-semibold text-xs border border-white/10 flex items-center space-x-2 transition-all">
+                    <i data-lucide="download" class="w-4 h-4 text-purple-400"></i>
+                    <span>Download PDF</span>
+                </a>
+                {% elif profile.resume_view_link %}
+                <a href="{{ profile.resume_view_link }}" target="_blank" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-xs flex items-center space-x-2 shadow-lg shadow-purple-600/30 hover:opacity-95 transition-all">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                    <span>View Resume Online</span>
+                </a>
+                {% else %}
+                <a href="#contact" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-xs flex items-center space-x-2 shadow-lg shadow-purple-600/30 hover:opacity-95 transition-all">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Request Resume via Email</span>
+                </a>
+                <a href="/admin/portfolio/profile/1/change/" target="_blank" class="px-6 py-3 rounded-xl bg-[#141a24] hover:bg-[#1e2638] text-slate-200 font-semibold text-xs border border-white/10 flex items-center space-x-2 transition-all">
+                    <i data-lucide="upload" class="w-4 h-4 text-purple-400"></i>
+                    <span>Upload Resume in Admin</span>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     16. TESTIMONIALS & BLOG PLACEHOLDERS
+==================================================== -->
+<section id="testimonials" class="py-20 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Testimonials Sub-section -->
+        <div class="space-y-6">
+            <div class="space-y-1">
+                <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase">Endorsements</span>
+                <h3 class="text-2xl font-bold text-white">Testimonials</h3>
+            </div>
+
+            <div class="space-y-4">
+                {% for t in testimonials %}
+                <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 space-y-3">
+                    <p class="text-xs sm:text-sm text-slate-300 italic leading-relaxed">
+                        "{{ t.testimonial }}"
+                    </p>
+                    <div class="pt-2 flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-300 flex items-center justify-center font-mono text-xs font-bold">
+                            {{ t.person_name|slice:":1" }}
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-white">{{ t.person_name }}</div>
+                            <div class="text-[10px] text-slate-400 font-mono">{{ t.role }} – {{ t.company }}</div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="p-8 rounded-2xl bg-[#0c1017]/60 border border-dashed border-white/10 text-center space-y-2">
+                    <div class="w-10 h-10 rounded-full bg-white/5 text-purple-400 flex items-center justify-center mx-auto">
+                        <i data-lucide="message-square" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-xs font-mono text-slate-300 font-semibold">No testimonials published yet.</div>
+                    <p class="text-[11px] text-slate-500 max-w-xs mx-auto">Colleague and mentor recommendations can be added directly via the admin portal.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Blog Sub-section -->
+        <div class="space-y-6">
+            <div class="flex items-center justify-between">
+                <div class="space-y-1">
+                    <span class="text-xs font-mono font-bold tracking-widest text-indigo-400 uppercase">Articles</span>
+                    <h3 class="text-2xl font-bold text-white">Blog / Insights</h3>
+                </div>
+                <a href="/admin/portfolio/blogpost/add/" target="_blank" class="text-xs font-mono text-purple-400 hover:text-purple-300 flex items-center space-x-1">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Add Article</span>
+                </a>
+            </div>
+
+            {% if blog_posts %}
+            <div class="space-y-4">
+                {% for b in blog_posts %}
+                <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 space-y-2">
+                    <span class="text-[10px] font-mono text-purple-400 uppercase">{{ b.category }}</span>
+                    <h4 class="text-base font-bold text-white">{{ b.title }}</h4>
+                    <p class="text-xs text-slate-400">{{ b.summary }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <!-- Initial Empty State -->
+            <div class="p-10 rounded-2xl bg-[#0c1017]/60 border border-dashed border-white/10 text-center space-y-3">
+                <div class="w-10 h-10 rounded-full bg-white/5 text-slate-400 flex items-center justify-center mx-auto">
+                    <i data-lucide="book" class="w-5 h-5"></i>
+                </div>
+                <div class="text-xs font-mono text-slate-300 font-semibold">No articles yet — check back soon.</div>
+                <p class="text-[11px] text-slate-500 max-w-xs mx-auto">Future articles covering Python, Django, Web Architecture, and Machine Learning will be published here.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     17. CONTACT SECTION (STRONG FINAL CTA)
+==================================================== -->
+<section id="contact" class="py-24 px-4 sm:px-8 relative">
+    <div class="max-w-4xl mx-auto space-y-12">
+        <div class="space-y-3 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Get In Touch
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Let's Build Something Great Together.
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base font-light">
+                Have an idea, opportunity, or project in mind? Reach out and let's start a conversation.
+            </p>
+
+            <!-- Quick Direct Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a href="mailto:{{ profile.email }}" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center space-x-2 transition-all">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    <span>Send Email</span>
+                </a>
+                <a href="{{ profile.linkedin_url }}" target="_blank" class="px-4 py-2 rounded-xl bg-[#141a24] hover:bg-[#1e2638] text-slate-200 text-xs font-semibold flex items-center space-x-2 transition-all border border-white/10">
+                    <i data-lucide="linkedin" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="{{ profile.github_url }}" target="_blank" class="px-4 py-2 rounded-xl bg-[#141a24] hover:bg-[#1e2638] text-slate-200 text-xs font-semibold flex items-center space-x-2 transition-all border border-white/10">
+                    <i data-lucide="github" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Interactive Contact Form -->
+        <div class="p-8 sm:p-10 rounded-2xl bg-[#0c1017]/95 border border-purple-500/30 shadow-2xl shadow-purple-950/40 relative">
+            <!-- Toast Feedback Notification -->
+            <div id="contact-feedback" class="hidden mb-6 p-4 rounded-xl text-xs font-mono transition-all"></div>
+
+            <form id="contact-form" class="space-y-6">
+                {% csrf_token %}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="space-y-1.5">
+                        <label for="contact-name" class="block text-xs font-mono uppercase text-slate-400">Name *</label>
+                        <input type="text" id="contact-name" name="name" required placeholder="Your full name" class="w-full bg-[#141a24] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="contact-email" class="block text-xs font-mono uppercase text-slate-400">Email *</label>
+                        <input type="email" id="contact-email" name="email" required placeholder="your.email@example.com" class="w-full bg-[#141a24] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors">
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="contact-subject" class="block text-xs font-mono uppercase text-slate-400">Subject</label>
+                    <input type="text" id="contact-subject" name="subject" placeholder="Project Inquiry / Job Opportunity / Collaboration" class="w-full bg-[#141a24] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors">
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="contact-message" class="block text-xs font-mono uppercase text-slate-400">Message *</label>
+                    <textarea id="contact-message" name="message" rows="5" required placeholder="Write your message here..." class="w-full bg-[#141a24] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors resize-y"></textarea>
+                </div>
+
+                <div class="space-y-2">
+                    <button type="submit" id="contact-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white font-bold text-sm tracking-wide shadow-lg shadow-emerald-600/30 hover:shadow-emerald-600/50 hover:opacity-95 transition-all flex items-center justify-center space-x-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Send Message via WhatsApp</span>
+                    </button>
+                    <p class="text-[11px] font-mono text-slate-400 text-center">
+                        🚀 Submitting instantly opens WhatsApp with your message pre-formatted and ready to send!
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     18. FOOTER
+==================================================== -->
+<footer class="border-t border-white/10 bg-[#06080d] py-14 px-4 sm:px-8 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <!-- Brand / Identity -->
+        <div class="md:col-span-5 space-y-3">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-indigo-600 p-[1px]">
+                    <div class="w-full h-full bg-[#0c1017] rounded-[7px] flex items-center justify-center font-mono font-bold text-xs text-purple-400">
+                        AS
+                    </div>
+                </div>
+                <span class="font-bold text-sm tracking-wider uppercase text-white">{{ profile.name }}</span>
+            </div>
+            <p class="font-mono text-purple-400 text-xs">{{ profile.hero_tagline|default:"Python Full-Stack Developer" }}</p>
+            <p class="text-slate-500 text-xs leading-relaxed max-w-sm">
+                Engineering reliable full-stack applications with Python, Django, and machine learning.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-4 space-y-2">
+            <span class="font-mono uppercase text-slate-300 text-xs font-semibold block mb-3">Quick Navigation</span>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <a href="#about" class="hover:text-purple-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-purple-400 transition-colors">Skills</a>
+                <a href="#experience" class="hover:text-purple-400 transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-purple-400 transition-colors">Projects</a>
+                <a href="#education" class="hover:text-purple-400 transition-colors">Education</a>
+                <a href="#contact" class="hover:text-purple-400 transition-colors">Contact</a>
+            </div>
+        </div>
+
+        <!-- Social & Admin Links -->
+        <div class="md:col-span-3 space-y-3">
+            <span class="font-mono uppercase text-slate-300 text-xs font-semibold block">Social & Connect</span>
+            <div class="flex flex-col space-y-1.5 text-xs">
+                <a href="{{ profile.github_url }}" target="_blank" class="hover:text-purple-400 flex items-center space-x-2">
+                    <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                    <span>GitHub</span>
+                </a>
+                <a href="{{ profile.linkedin_url }}" target="_blank" class="hover:text-purple-400 flex items-center space-x-2">
+                    <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="mailto:{{ profile.email }}" class="hover:text-purple-400 flex items-center space-x-2">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    <span>Email Direct</span>
+                </a>
+                <a href="#contact" class="hover:text-emerald-400 flex items-center space-x-2">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span class="text-emerald-400">WhatsApp Chat</span>
+                </a>
+                <a href="/admin/" target="_blank" class="hover:text-purple-400 flex items-center space-x-2 pt-2 text-slate-500">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span class="font-mono">Admin Portal</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="max-w-7xl mx-auto pt-8 mt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px]">
+        <p>© 2026 {{ profile.name }}. All rights reserved.</p>
+        <p class="font-mono mt-2 sm:mt-0">Built with Django & Tailwind CSS</p>
+    </div>
+</footer>
+{% endblock %}

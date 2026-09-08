@@ -1,0 +1,16 @@
+{
+  "name": "abhinav-singh-portfolio",
+  "version": "1.0.0",
+  "description": "Personal Portfolio of Abhinav Singh - Python Full-Stack Developer",
+  "scripts": {
+    "build": "python3 export_static.py",
+    "deploy": "npx wrangler pages deploy dist --project-name=abhinav-singh-portfolio --commit-dirty=true"
+  },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "django",
+    "cloudflare-pages"
+  ],
+  "author": "Abhinav Singh"
+}

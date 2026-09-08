@@ -1,0 +1,2748 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABHINAV SINGH | Python Full-Stack Developer</title>
+    
+    <!-- Meta & SEO -->
+    <meta name="description" content="Official portfolio of Abhinav Singh - Python Full-Stack Developer, Software Developer, and Problem Solver.">
+    <meta name="author" content="ABHINAV SINGH">
+    <meta property="og:title" content="ABHINAV SINGH - Portfolio">
+    <meta property="og:description" content="Aspiring Software Developer passionate about Full-Stack Development, Problem-Solving and building impactful software solutions.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#07090e',
+                            800: '#0c1017',
+                            700: '#141a24',
+                            600: '#1e2638',
+                            500: '#2b364e',
+                        },
+                        accent: {
+                            primary: '#8b5cf6',   // Purple/Violet
+                            secondary: '#6366f1', // Indigo
+                            glow: '#a855f7',
+                            emerald: '#10b981',
+                            cyan: '#06b6d4',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'gradient-x': 'gradient-x 8s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="bg-[#07090e] text-slate-200 font-sans selection:bg-purple-600/30 selection:text-purple-300 min-h-screen relative overflow-x-hidden antialiased">
+    <!-- Custom Mouse Cursor Follower (Desktop only) -->
+    <div id="cursor-dot" class="custom-cursor fixed pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 rounded-full w-2 h-2 bg-purple-400 transition-opacity duration-300 opacity-0 hidden md:block"></div>
+    <div id="cursor-ring" class="custom-cursor fixed pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 rounded-full w-8 h-8 border border-purple-500/50 transition-all duration-150 ease-out opacity-0 hidden md:block"></div>
+
+    <!-- Scroll Progress Indicator Bar -->
+    <div id="scroll-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 z-[100] w-0 transition-all duration-75"></div>
+
+    <!-- Interactive Canvas Particles Background -->
+    <canvas id="bg-particles" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+    
+    <!-- Subtle Ambient Glow Gradients -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[128px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-1/3 right-1/4 w-[28rem] h-[28rem] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+
+    <!-- STICKY BLUR NAVBAR -->
+    <header id="main-navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 px-4 sm:px-8 border-b border-transparent">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="group flex items-center space-x-2 text-decoration-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 p-[1px] shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40 transition-all duration-300">
+                    <div class="w-full h-full bg-[#0c1017] rounded-[11px] flex items-center justify-center font-mono font-bold text-sm text-purple-400 group-hover:text-white transition-colors">
+                        AS
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-sm tracking-wider uppercase text-white group-hover:text-purple-300 transition-colors">ABHINAV</span>
+                    <span class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">DEV // PORTFOLIO</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Menu -->
+            <nav class="hidden xl:flex items-center space-x-1 bg-[#0c1017]/80 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/5 shadow-inner">
+                <a href="#hero" class="nav-link px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all">Home</a>
+                <a href="#about" class="nav-link px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all">About</a>
+                <a href="#skills" class="nav-link px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all">Skills</a>
+                <a href="#experience" class="nav-link px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all">Experience</a>
+                <a href="#projects" class="nav-link px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all">Projects</a>
+                <a href="#education" class="nav-link px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all">Education</a>
+                <a href="#certifications" class="nav-link px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all">Certifications</a>
+                <a href="#hobbies" class="nav-link px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all">Hobbies</a>
+                <a href="#contact" class="nav-link px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all">Contact</a>
+            </nav>
+
+            <!-- Navbar Actions -->
+            <div class="flex items-center space-x-3">
+                <!-- Developer Terminal Shortcut Button -->
+                <button id="terminal-trigger-btn" title="Open Developer Terminal (or press ~)" class="flex items-center justify-center w-9 h-9 rounded-lg bg-[#141a24] hover:bg-purple-600/20 text-slate-300 hover:text-purple-400 border border-white/10 hover:border-purple-500/40 transition-all shadow-sm">
+                    <i data-lucide="terminal" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Dark / Light Theme Toggle -->
+                <button id="theme-toggle-btn" title="Toggle Light/Dark Theme" class="flex items-center justify-center w-9 h-9 rounded-lg bg-[#141a24] hover:bg-purple-600/20 text-slate-300 hover:text-purple-400 border border-white/10 hover:border-purple-500/40 transition-all shadow-sm">
+                    <i data-lucide="moon" id="theme-moon-icon" class="w-4 h-4 block dark:hidden"></i>
+                    <i data-lucide="sun" id="theme-sun-icon" class="w-4 h-4 hidden dark:block"></i>
+                </button>
+
+                <!-- Resume Button -->
+                <a href="#resume" class="hidden sm:inline-flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-semibold hover:from-purple-500 hover:to-indigo-500 shadow-md shadow-purple-600/25 hover:shadow-purple-600/40 transition-all transform active:scale-95">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                    <span>Resume</span>
+                </a>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="xl:hidden flex items-center justify-center w-9 h-9 rounded-lg bg-[#141a24] text-slate-200 border border-white/10">
+                    <i data-lucide="menu" id="hamburger-icon" class="w-5 h-5"></i>
+                    <i data-lucide="x" id="close-icon" class="w-5 h-5 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-drawer" class="xl:hidden hidden mt-3 bg-[#0c1017]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl transition-all">
+            <div class="grid grid-cols-2 gap-2 text-sm">
+                <a href="#hero" class="mobile-nav-link p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2">
+                    <i data-lucide="home" class="w-4 h-4 text-purple-400"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#about" class="mobile-nav-link p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2">
+                    <i data-lucide="user" class="w-4 h-4 text-purple-400"></i>
+                    <span>About</span>
+                </a>
+                <a href="#skills" class="mobile-nav-link p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2">
+                    <i data-lucide="code-2" class="w-4 h-4 text-purple-400"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="#experience" class="mobile-nav-link p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2">
+                    <i data-lucide="briefcase" class="w-4 h-4 text-purple-400"></i>
+                    <span>Experience</span>
+                </a>
+                <a href="#projects" class="mobile-nav-link p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2">
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-purple-400"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#education" class="mobile-nav-link p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2">
+                    <i data-lucide="graduation-cap" class="w-4 h-4 text-purple-400"></i>
+                    <span>Education</span>
+                </a>
+                <a href="#certifications" class="mobile-nav-link p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2">
+                    <i data-lucide="award" class="w-4 h-4 text-purple-400"></i>
+                    <span>Certs</span>
+                </a>
+                <a href="#hobbies" class="mobile-nav-link p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2">
+                    <i data-lucide="heart" class="w-4 h-4 text-purple-400"></i>
+                    <span>Hobbies</span>
+                </a>
+                <a href="#contact" class="mobile-nav-link p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center space-x-2">
+                    <i data-lucide="mail" class="w-4 h-4 text-purple-400"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/5 flex justify-between items-center">
+                <a href="#resume" class="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-semibold w-full justify-center">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>View & Download Resume</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="relative z-10">
+        
+<!-- ====================================================
+     1. HERO SECTION
+==================================================== -->
+<section id="hero" class="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-8 overflow-hidden">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6 text-left">
+            <!-- Status Badge -->
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#141a24] border border-purple-500/30 text-xs text-purple-300 shadow-inner">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="font-mono">Available for Full-Stack &amp; Software Engineering Roles</span>
+            </div>
+
+            <!-- Main Heading & Roles -->
+            <div class="space-y-2">
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                    Hi, I&#x27;m Abhinav Singh 👋
+                </h1>
+                <h2 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-purple-400 via-indigo-300 to-pink-400 bg-clip-text text-transparent font-mono">
+                    Python Full-Stack Developer
+                </h2>
+                <p class="text-xs sm:text-sm font-mono text-purple-400/90 tracking-wide">
+                    Python Full-Stack Developer | Software Developer | Problem Solver
+                </p>
+            </div>
+
+            <!-- Short Introduction -->
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-light">
+                Aspiring Software Developer passionate about Full-Stack Development, Problem-Solving and building impactful software solutions.
+            </p>
+
+            <!-- CTA Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="#projects" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white font-semibold text-sm hover:opacity-95 shadow-lg shadow-purple-600/30 hover:shadow-purple-600/50 hover:-translate-y-0.5 transition-all flex items-center space-x-2 group">
+                    <span>View My Projects</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#resume" class="px-6 py-3 rounded-xl bg-[#141a24] hover:bg-[#1e2638] text-slate-200 font-semibold text-sm border border-white/10 hover:border-purple-500/40 hover:-translate-y-0.5 transition-all flex items-center space-x-2">
+                    <i data-lucide="file-down" class="w-4 h-4 text-purple-400"></i>
+                    <span>Download Resume</span>
+                </a>
+            </div>
+
+            <!-- Secondary Links -->
+            <div class="flex items-center space-x-6 pt-4 text-slate-400 text-sm">
+                <span class="text-xs font-mono uppercase tracking-widest text-slate-500">Connect:</span>
+                <a href="https://github.com/Abhi2701Singh" target="_blank" class="hover:text-purple-400 flex items-center space-x-1.5 transition-colors">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span class="text-xs font-mono">GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/abhinav-singh-303869294/" target="_blank" class="hover:text-purple-400 flex items-center space-x-1.5 transition-colors">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                    <span class="text-xs font-mono">LinkedIn</span>
+                </a>
+                <a href="mailto:erabhinav2701@gmail.com" class="hover:text-purple-400 flex items-center space-x-1.5 transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span class="text-xs font-mono">Email</span>
+                </a>
+                <a href="#contact" class="hover:text-emerald-400 flex items-center space-x-1.5 transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="text-xs font-mono">WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Hero Visual: 3D Developer Workspace Card -->
+        <div class="lg:col-span-5 flex justify-center relative">
+            <!-- Floating Decorative Badges -->
+            <div class="absolute -top-6 -left-4 z-20 bg-[#141a24]/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-purple-500/30 shadow-xl flex items-center space-x-2 animate-float-slow">
+                <span class="text-lg">🐍</span>
+                <div>
+                    <div class="text-[10px] text-slate-400 font-mono">Backend Core</div>
+                    <div class="text-xs font-bold text-white">Python & Django</div>
+                </div>
+            </div>
+
+            <div class="absolute -bottom-6 -right-2 z-20 bg-[#141a24]/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-indigo-500/30 shadow-xl flex items-center space-x-2 animate-float-slow" style="animation-delay: 2s;">
+                <span class="text-lg">⚡</span>
+                <div>
+                    <div class="text-[10px] text-slate-400 font-mono">Architecture</div>
+                    <div class="text-xs font-bold text-white">Clean & Scalable</div>
+                </div>
+            </div>
+
+            <!-- Code Visual Window Frame -->
+            <div class="w-full max-w-md bg-[#0b0e14]/90 backdrop-blur-xl rounded-2xl border border-white/10 shadow-2xl shadow-purple-950/40 p-5 space-y-4 hover:border-purple-500/40 transition-all duration-300 transform hover:-translate-y-1">
+                <!-- Window Buttons -->
+                <div class="flex items-center justify-between border-b border-white/5 pb-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400">developer_profile.py</span>
+                    <span class="text-[10px] font-mono text-purple-400 px-1.5 py-0.5 rounded bg-purple-500/10">UTF-8</span>
+                </div>
+
+                <!-- Code Editor Lines -->
+                <div class="font-mono text-xs leading-relaxed space-y-1 select-none">
+                    <div class="text-purple-400"><span class="text-indigo-400">class</span> <span class="text-yellow-300">SoftwareEngineer</span>:</div>
+                    <div class="pl-4 text-slate-400"><span class="text-indigo-400">def</span> <span class="text-blue-400">__init__</span>(self):</div>
+                    <div class="pl-8 text-slate-300">self.name = <span class="text-emerald-300">"ABHINAV SINGH"</span></div>
+                    <div class="pl-8 text-slate-300">self.focus = [<span class="text-emerald-300">"Python"</span>, <span class="text-emerald-300">"Django"</span>, <span class="text-emerald-300">"ML"</span>]</div>
+                    <div class="pl-8 text-slate-300">self.mindset = <span class="text-emerald-300">"Problem Solver"</span></div>
+                    <div class="pl-8 text-slate-300">self.available = <span class="text-purple-300">True</span></div>
+                    <div class="pt-2 pl-4 text-slate-400"><span class="text-indigo-400">def</span> <span class="text-blue-400">build_impactful_solutions</span>(self):</div>
+                    <div class="pl-8 text-slate-400"><span class="text-slate-500"># Engineering resilient software</span></div>
+                    <div class="pl-8 text-slate-300"><span class="text-indigo-400">return</span> <span class="text-amber-300">"Clean Code & High Performance"</span></div>
+                </div>
+
+                <!-- Interactive Mini Terminal in Code Card -->
+                <div class="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                    <span class="text-emerald-400 flex items-center space-x-1">
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <span>Tests Passing: 100%</span>
+                    </span>
+                    <span class="text-slate-500">Django 4.2+</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     2. QUICK INTRO / STATS SECTION
+==================================================== -->
+<section id="stats" class="py-12 px-4 sm:px-8 border-y border-white/5 bg-[#0a0d14]/70 relative">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+        
+        <div class="p-6 rounded-2xl bg-[#0e131d]/60 border border-white/5 hover:border-purple-500/30 transition-all duration-300 group hover:-translate-y-1">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight group-hover:text-purple-300 transition-colors">
+                    4+
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="folder-git-2" class="w-5 h-5"></i>
+                </div>
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider font-mono">
+                Projects
+            </div>
+        </div>
+        
+        <div class="p-6 rounded-2xl bg-[#0e131d]/60 border border-white/5 hover:border-purple-500/30 transition-all duration-300 group hover:-translate-y-1">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight group-hover:text-purple-300 transition-colors">
+                    10+
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider font-mono">
+                Technologies
+            </div>
+        </div>
+        
+        <div class="p-6 rounded-2xl bg-[#0e131d]/60 border border-white/5 hover:border-purple-500/30 transition-all duration-300 group hover:-translate-y-1">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight group-hover:text-purple-300 transition-colors">
+                    2+
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="zap" class="w-5 h-5"></i>
+                </div>
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider font-mono">
+                Hackathons
+            </div>
+        </div>
+        
+        <div class="p-6 rounded-2xl bg-[#0e131d]/60 border border-white/5 hover:border-purple-500/30 transition-all duration-300 group hover:-translate-y-1">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight group-hover:text-purple-300 transition-colors">
+                    7+
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider font-mono">
+                Certifications
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<!-- ====================================================
+     3. ABOUT ME SECTION
+==================================================== -->
+<section id="about" class="py-24 px-4 sm:px-8 relative">
+    <div class="max-w-7xl mx-auto space-y-16">
+        <!-- Section Header -->
+        <div class="space-y-2 text-center max-w-2xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                About Me
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                More Than Just Code.
+            </h2>
+            <p class="text-slate-400 text-sm">A glimpse into my background, motivation, and technical trajectory.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Left: Editorial Storytelling -->
+            <div class="lg:col-span-7 space-y-6 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <!-- Introduction -->
+                <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 space-y-2">
+                    <div class="text-xs font-mono uppercase text-purple-400 tracking-wider font-semibold">Introduction</div>
+                    <p class="text-slate-200">I am an aspiring Software Developer passionate about Full-Stack Development, Problem-Solving and building impactful software solutions. I specialize in crafting robust backend architectures with Python and Django and designing seamless web applications.</p>
+                </div>
+
+                <!-- Development Journey -->
+                <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 space-y-2">
+                    <div class="text-xs font-mono uppercase text-indigo-400 tracking-wider font-semibold">Development Journey</div>
+                    <p class="text-slate-200">Undergraduate Computer Science Engineer at United Institute of Technology with practical hands-on experience in Django full-stack web development and machine learning.</p>
+                </div>
+
+                <!-- Motivation -->
+                <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 space-y-2">
+                    <div class="text-xs font-mono uppercase text-pink-400 tracking-wider font-semibold">What Motivates Me</div>
+                    <p class="text-slate-200">Driven by solving real-world challenges through clean software architecture, reliable backend systems, and continuous learning.</p>
+                </div>
+            </div>
+
+            <!-- Right: Personal Information Card -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="p-6 sm:p-8 rounded-2xl bg-[#0c1017]/90 border border-purple-500/30 shadow-2xl shadow-purple-950/30 relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-32 h-32 bg-purple-600/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <!-- Profile Image / Avatar Placeholder -->
+                    <div class="flex items-center space-x-4 pb-6 border-b border-white/10">
+                        <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 p-[2px] shadow-lg">
+                            
+                            <img src="/media/profile/abhinav_pic-removebg-preview.png" alt="ABHINAV SINGH" class="w-full h-full object-cover rounded-[14px]">
+                            
+                            <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-[#0c1017]" title="Available"></span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">ABHINAV SINGH</h3>
+                            <p class="text-xs font-mono text-purple-400">Software Developer</p>
+                            <p class="text-[11px] text-slate-400">United Institute of Technology</p>
+                        </div>
+                    </div>
+
+                    <!-- Information Fields -->
+                    <div class="pt-6 space-y-4 text-xs">
+                        <div>
+                            <span class="text-slate-500 font-mono block uppercase text-[10px]">Location:</span>
+                            <span class="text-slate-200 font-medium">Prayagraj, Uttar Pradesh, India</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-mono block uppercase text-[10px]">Current Role:</span>
+                            <span class="text-slate-200 font-medium">Python Full-Stack Developer &amp; Software Engineer</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-mono block uppercase text-[10px]">Availability:</span>
+                            <span class="text-emerald-400 font-medium">Available for Full-Stack &amp; Software Engineering Roles</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-mono block uppercase text-[10px]">Interests:</span>
+                            <span class="text-slate-200 font-medium">Full-Stack Web Architecture, Machine Learning, System Design, Problem Solving, Open Source</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-mono block uppercase text-[10px]">Email:</span>
+                            <a href="mailto:erabhinav2701@gmail.com" class="text-purple-400 hover:underline">erabhinav2701@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     4. MY PHILOSOPHY ("HOW I THINK")
+==================================================== -->
+<section id="philosophy" class="py-20 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                Core Philosophy
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                How I Think
+            </h2>
+            <p class="text-slate-400 text-sm">The mindset guiding how I engineer software and solve real-world problems.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 hover:bg-[#121824] transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 group-hover:bg-purple-500/20 text-purple-400 flex items-center justify-center transition-colors">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
+                        Problem Solver
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Approaching complex challenges by breaking them down into manageable algorithmic components and designing scalable, elegant solutions.
+                    </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-white/5 text-[11px] font-mono text-purple-400/80 uppercase">
+                    Pillar #01
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 hover:bg-[#121824] transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 group-hover:bg-purple-500/20 text-purple-400 flex items-center justify-center transition-colors">
+                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
+                        Continuous Learner
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Constantly exploring modern frameworks, software engineering best practices, and new technologies to stay ahead in an evolving landscape.
+                    </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-white/5 text-[11px] font-mono text-purple-400/80 uppercase">
+                    Pillar #02
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 hover:bg-[#121824] transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 group-hover:bg-purple-500/20 text-purple-400 flex items-center justify-center transition-colors">
+                        <i data-lucide="hammer" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
+                        Builder
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Transforming abstract requirements and ideas into functional, production-ready, and intuitive digital applications.
+                    </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-white/5 text-[11px] font-mono text-purple-400/80 uppercase">
+                    Pillar #03
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 hover:bg-[#121824] transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 group-hover:bg-purple-500/20 text-purple-400 flex items-center justify-center transition-colors">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
+                        Team Player
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Valuing clear communication, active collaboration, constructive code reviews, and positive cross-functional synergy.
+                    </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-white/5 text-[11px] font-mono text-purple-400/80 uppercase">
+                    Pillar #04
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     5. TECH STACK & SKILLS
+==================================================== -->
+<section id="skills" class="py-24 px-4 sm:px-8 relative">
+    <div class="max-w-7xl mx-auto space-y-16">
+        <div class="space-y-2 text-center max-w-2xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Technical Expertise
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Tech Stack & Tools
+            </h2>
+            <p class="text-slate-400 text-sm">Verified technologies from real project development and academic study.</p>
+        </div>
+
+        <!-- Categories & Interactive Skill Cards -->
+        <div class="space-y-10">
+            
+            <div class="space-y-4">
+                <h3 class="text-sm font-mono font-bold text-purple-400 uppercase tracking-wider flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                    <span>Programming Languages</span>
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">Python</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Primary programming language
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <h3 class="text-sm font-mono font-bold text-purple-400 uppercase tracking-wider flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                    <span>Web Technologies / Frameworks</span>
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">HTML</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Semantic markup and accessible structure
+                        </p>
+                    </div>
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">CSS</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Modern responsive layout styling and animations
+                        </p>
+                    </div>
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">Bootstrap</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Responsive grid and UI component framework
+                        </p>
+                    </div>
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">Django</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Full-stack web development framework
+                        </p>
+                    </div>
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">Flask</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Familiar
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Lightweight microframework for APIs and web services
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <h3 class="text-sm font-mono font-bold text-purple-400 uppercase tracking-wider flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                    <span>Databases</span>
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">MySQL</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Relational database design and queries
+                        </p>
+                    </div>
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">SQLite</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Embedded relational database for agile development
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <h3 class="text-sm font-mono font-bold text-purple-400 uppercase tracking-wider flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                    <span>Libraries</span>
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">NumPy</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            High-performance array computing and mathematical operations
+                        </p>
+                    </div>
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">Pandas</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Data manipulation and structured analysis
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <h3 class="text-sm font-mono font-bold text-purple-400 uppercase tracking-wider flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                    <span>Tools</span>
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">GitHub</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Version control, branching, and team collaboration
+                        </p>
+                    </div>
+                    
+                    <div class="skill-card p-4 rounded-xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/50 hover:bg-[#141a24] transition-all duration-300 group cursor-default">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-white group-hover:text-purple-300 transition-colors">VS Code</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                Proficient
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors line-clamp-2">
+                            Primary integrated development environment and tooling
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- "Currently Learning" Sub-Section -->
+        <div class="p-8 rounded-2xl bg-gradient-to-r from-purple-950/20 via-[#0c1017] to-indigo-950/20 border border-purple-500/20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-purple-400"></i>
+                        <span>Currently Exploring / Learning</span>
+                    </h3>
+                    <p class="text-xs text-slate-400">Skills and technologies actively expanding into next.</p>
+                </div>
+                <span class="text-[11px] font-mono text-purple-300 bg-purple-500/10 px-2.5 py-1 rounded-full border border-purple-500/30">
+                    Active Horizon
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="p-5 rounded-xl bg-[#141a24]/80 border border-white/5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-sm text-white font-mono">Docker &amp; FastAPI</h4>
+                        <span class="text-[10px] font-mono text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10">Active Study</span>
+                    </div>
+                    <div class="text-xs text-slate-300 space-y-1">
+                        <div><span class="text-slate-500 uppercase text-[10px] font-mono block">Why:</span> Containerizing microservices and building high-throughput asynchronous REST APIs.</div>
+                        <div class="pt-1"><span class="text-slate-500 uppercase text-[10px] font-mono block">Next Goal:</span> Deploy containerized Django and FastAPI applications on cloud infrastructure.</div>
+                    </div>
+                </div>
+                
+                <div class="p-5 rounded-xl bg-[#141a24]/80 border border-white/5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-sm text-white font-mono">System Design &amp; Cloud Architecture</h4>
+                        <span class="text-[10px] font-mono text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10">Ongoing</span>
+                    </div>
+                    <div class="text-xs text-slate-300 space-y-1">
+                        <div><span class="text-slate-500 uppercase text-[10px] font-mono block">Why:</span> Deepening knowledge of scalable distributed systems, caching strategies, and database indexing.</div>
+                        <div class="pt-1"><span class="text-slate-500 uppercase text-[10px] font-mono block">Next Goal:</span> Design high-availability full-stack application blueprints.</div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     6. EXPERIENCE SECTION
+==================================================== -->
+<section id="experience" class="py-24 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-5xl mx-auto space-y-16">
+        <div class="space-y-2 text-center max-w-2xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                Career & Internship
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Work Experience
+            </h2>
+            <p class="text-slate-400 text-sm">Practical engineering training and real-world development.</p>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative pl-6 sm:pl-10 space-y-12 before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-purple-500 before:via-indigo-500 before:to-transparent">
+            
+            <div class="relative space-y-3 group">
+                <!-- Timeline Dot -->
+                <div class="absolute -left-[27px] sm:-left-[35px] top-1.5 w-5 h-5 rounded-full bg-[#0c1017] border-2 border-purple-500 group-hover:border-purple-300 group-hover:scale-125 transition-all flex items-center justify-center">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                </div>
+
+                <div class="p-6 sm:p-8 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 shadow-xl space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Django Full Stack Developer – Summer Training</h3>
+                            <h4 class="text-sm font-semibold text-purple-400 font-mono">Softpro India Computer Technologies Pvt Ltd</h4>
+                        </div>
+                        <div class="text-right sm:text-right">
+                            <span class="text-xs font-mono text-slate-300 px-3 py-1 rounded-full bg-white/5 border border-white/10 block sm:inline-block">
+                                Sep 2024 – Oct 2024
+                            </span>
+                            <span class="text-[11px] text-slate-500 block mt-1">Lucknow, India / Hybrid</span>
+                        </div>
+                    </div>
+
+                    
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Intensive summer training and development program focusing on building robust full-stack web applications with Python and Django.</p>
+                    
+
+                    <!-- Key Responsibilities -->
+                    <div class="space-y-2 pt-1">
+                        <span class="text-xs font-mono uppercase text-slate-400 font-semibold tracking-wider">Key Responsibilities & Highlights:</span>
+                        <ul class="space-y-1.5 text-xs text-slate-300">
+                            
+                            <li class="flex items-start space-x-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Developed Django-based applications</span>
+                            </li>
+                            
+                            <li class="flex items-start space-x-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Improved UI/UX</span>
+                            </li>
+                            
+                            <li class="flex items-start space-x-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Implemented responsive web pages using HTML, CSS, JavaScript and Bootstrap</span>
+                            </li>
+                            
+                        </ul>
+                    </div>
+
+                    <!-- Tech Stack Tags -->
+                    <div class="pt-2 flex flex-wrap gap-2 items-center">
+                        <span class="text-[10px] font-mono text-slate-500 uppercase">Technologies:</span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            Django
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            Python
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            HTML
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            CSS
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            JavaScript
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            Bootstrap
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            SQLite
+                        </span>
+                        
+                    </div>
+
+                    
+                    <div class="pt-2 text-xs text-slate-400">
+                        <span class="font-semibold text-slate-300">Achievements:</span> Engineered responsive Django web applications and optimized interface performance across devices.
+                    </div>
+                    
+                </div>
+            </div>
+            
+
+            <!-- Add Experience Placeholder Hook -->
+            <div class="pt-4">
+                <a href="/admin/portfolio/experience/add/" target="_blank" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-dashed border-white/20 text-xs font-mono transition-colors">
+                    <i data-lucide="plus" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span>Add More Experience via Admin</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     7. FEATURED PROJECTS SECTION
+==================================================== -->
+<section id="projects" class="py-24 px-4 sm:px-8 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-3 text-center max-w-2xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Work & Creations
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Featured Projects
+            </h2>
+            <p class="text-slate-400 text-sm">Full-stack applications and predictive data models engineered with rigorous attention to detail.</p>
+        </div>
+
+        <!-- Project Filter Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-2" id="project-filter-container">
+            
+            <button data-filter="all" class="project-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-purple-600 text-white shadow-md shadow-purple-600/30">
+                All
+            </button>
+            
+            <button data-filter="web" class="project-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-[#0c1017] text-slate-400 hover:text-white border border-white/5 hover:border-purple-500/30">
+                Web Development
+            </button>
+            
+            <button data-filter="django" class="project-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-[#0c1017] text-slate-400 hover:text-white border border-white/5 hover:border-purple-500/30">
+                Django
+            </button>
+            
+            <button data-filter="python" class="project-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-[#0c1017] text-slate-400 hover:text-white border border-white/5 hover:border-purple-500/30">
+                Python
+            </button>
+            
+            <button data-filter="aiml" class="project-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-[#0c1017] text-slate-400 hover:text-white border border-white/5 hover:border-purple-500/30">
+                AI/ML
+            </button>
+            
+            <button data-filter="game" class="project-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-[#0c1017] text-slate-400 hover:text-white border border-white/5 hover:border-purple-500/30">
+                3D &amp; Game
+            </button>
+            
+            <button data-filter="other" class="project-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-[#0c1017] text-slate-400 hover:text-white border border-white/5 hover:border-purple-500/30">
+                Other
+            </button>
+            
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+            
+            <div class="project-item group rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 shadow-xl hover:-translate-y-1.5" data-category="aiml">
+                <div class="space-y-5">
+                    <!-- Project Header -->
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-mono font-semibold uppercase px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            AI / ML &amp; Climate
+                        </span>
+                        <span class="text-xs font-mono text-slate-500">PROJECT 01</span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-purple-300 transition-colors">
+                            Disaster Prediction and Awareness System
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                            Machine-learning based system for predicting flood and cyclone risks using historical and real-time weather data.
+                        </p>
+                    </div>
+
+                    <!-- Key Features -->
+                    <div class="space-y-1.5 text-xs text-slate-300">
+                        <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Highlighted Features:</span>
+                        <ul class="space-y-1">
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Disaster probability prediction</span>
+                            </li>
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Severity prediction</span>
+                            </li>
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Weather data analysis</span>
+                            </li>
+                            
+                        </ul>
+                    </div>
+
+                    <!-- Tech Stack Tags -->
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Python
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Random Forest
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Gradient Boosting
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            NumPy
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Pandas
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Scikit-learn
+                        </span>
+                        
+                    </div>
+                </div>
+
+                <!-- Card Action Buttons -->
+                <div class="pt-6 mt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2">
+                        
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 text-slate-500 text-xs font-mono cursor-not-allowed">
+                            Demo: Coming Soon
+                        </span>
+                        
+
+                        
+                        <a href="https://github.com/Abhi2701singh/ML" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium flex items-center space-x-1 transition-colors">
+                            <i data-lucide="github" class="w-3 h-3"></i>
+                            <span>GitHub</span>
+                        </a>
+                        
+                    </div>
+
+                    <!-- Open Deep Case Study Modal Button -->
+                    <button data-project-slug="disaster-prediction-and-awareness-system" class="open-case-study-btn text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center space-x-1 hover:underline transition-colors">
+                        <span>Case Study</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="project-item group rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 shadow-xl hover:-translate-y-1.5" data-category="django">
+                <div class="space-y-5">
+                    <!-- Project Header -->
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-mono font-semibold uppercase px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            Django Multi-School ERP
+                        </span>
+                        <span class="text-xs font-mono text-slate-500">PROJECT 02</span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-purple-300 transition-colors">
+                            EduManage – Multi-School ERP Platform
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                            Comprehensive multi-school ERP management system deployed on Cloudflare with admissions, attendance, fees, examinations, and role-based portals.
+                        </p>
+                    </div>
+
+                    <!-- Key Features -->
+                    <div class="space-y-1.5 text-xs text-slate-300">
+                        <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Highlighted Features:</span>
+                        <ul class="space-y-1">
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Multi-School Management &amp; Central Admin Dashboard</span>
+                            </li>
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Student Information System (SIS) &amp; Admission Workflows</span>
+                            </li>
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Teacher &amp; Faculty Profile Portals</span>
+                            </li>
+                            
+                        </ul>
+                    </div>
+
+                    <!-- Tech Stack Tags -->
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Django
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Python
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            HTML5
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            CSS3
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Bootstrap 5
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            JavaScript
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            SQLite / MySQL
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Cloudflare Pages
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Cloudflare Tunnel
+                        </span>
+                        
+                    </div>
+                </div>
+
+                <!-- Card Action Buttons -->
+                <div class="pt-6 mt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2">
+                        
+                        <a href="https://edumanage-school-erp.pages.dev" target="_blank" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium flex items-center space-x-1 transition-colors">
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                            <span>Live Demo</span>
+                        </a>
+                        
+
+                        
+                        <a href="https://github.com/Abhi2701singh/school-erp" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium flex items-center space-x-1 transition-colors">
+                            <i data-lucide="github" class="w-3 h-3"></i>
+                            <span>GitHub</span>
+                        </a>
+                        
+                    </div>
+
+                    <!-- Open Deep Case Study Modal Button -->
+                    <button data-project-slug="edumanage-multi-school-erp" class="open-case-study-btn text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center space-x-1 hover:underline transition-colors">
+                        <span>Case Study</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="project-item group rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 shadow-xl hover:-translate-y-1.5" data-category="game">
+                <div class="space-y-5">
+                    <!-- Project Header -->
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-mono font-semibold uppercase px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            3D WebGL &amp; Game Dev
+                        </span>
+                        <span class="text-xs font-mono text-slate-500">PROJECT 03</span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-purple-300 transition-colors">
+                            3D Temple Run: Relic Odyssey
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                            Next-generation 3D ancient jungle endless runner game built with Three.js (WebGL) and procedural Web Audio API.
+                        </p>
+                    </div>
+
+                    <!-- Key Features -->
+                    <div class="space-y-1.5 text-xs text-slate-300">
+                        <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Highlighted Features:</span>
+                        <ul class="space-y-1">
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>5 Dynamic Biomes (Emerald Jungle, Lost Temple, Crystal Cave, Lava Ruins, Sky Bridge)</span>
+                            </li>
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Procedural Web Audio Engine Generating Real-Time Percussion &amp; Synths</span>
+                            </li>
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Smooth Jumping, Sliding &amp; 3-Lane Switching Physics</span>
+                            </li>
+                            
+                        </ul>
+                    </div>
+
+                    <!-- Tech Stack Tags -->
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            JavaScript (ES6+)
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Three.js
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            WebGL
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Web Audio API
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            HTML5 Canvas
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            CSS3
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Cloudflare Pages
+                        </span>
+                        
+                    </div>
+                </div>
+
+                <!-- Card Action Buttons -->
+                <div class="pt-6 mt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2">
+                        
+                        <a href="https://3d-temple-run.pages.dev" target="_blank" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium flex items-center space-x-1 transition-colors">
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                            <span>Live Demo</span>
+                        </a>
+                        
+
+                        
+                        <a href="https://github.com/Abhi2701singh/temple_run_game" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium flex items-center space-x-1 transition-colors">
+                            <i data-lucide="github" class="w-3 h-3"></i>
+                            <span>GitHub</span>
+                        </a>
+                        
+                    </div>
+
+                    <!-- Open Deep Case Study Modal Button -->
+                    <button data-project-slug="3d-temple-run-relic-odyssey" class="open-case-study-btn text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center space-x-1 hover:underline transition-colors">
+                        <span>Case Study</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="project-item group rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 shadow-xl hover:-translate-y-1.5" data-category="django">
+                <div class="space-y-5">
+                    <!-- Project Header -->
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-mono font-semibold uppercase px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                            Django Full-Stack
+                        </span>
+                        <span class="text-xs font-mono text-slate-500">PROJECT 04</span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-purple-300 transition-colors">
+                            StudyMate – Notes Sharing Website
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                            A web platform for sharing and managing engineering notes.
+                        </p>
+                    </div>
+
+                    <!-- Key Features -->
+                    <div class="space-y-1.5 text-xs text-slate-300">
+                        <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Highlighted Features:</span>
+                        <ul class="space-y-1">
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Secure authentication</span>
+                            </li>
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Admin-based content management</span>
+                            </li>
+                            
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                <span>Responsive interface</span>
+                            </li>
+                            
+                        </ul>
+                    </div>
+
+                    <!-- Tech Stack Tags -->
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Django
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            HTML
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            CSS
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Bootstrap
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Database (SQLite / MySQL)
+                        </span>
+                        
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Python
+                        </span>
+                        
+                    </div>
+                </div>
+
+                <!-- Card Action Buttons -->
+                <div class="pt-6 mt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2">
+                        
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 text-slate-500 text-xs font-mono cursor-not-allowed">
+                            Demo: Coming Soon
+                        </span>
+                        
+
+                        
+                        <a href="https://github.com/Abhi2701singh/StudyMate" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium flex items-center space-x-1 transition-colors">
+                            <i data-lucide="github" class="w-3 h-3"></i>
+                            <span>GitHub</span>
+                        </a>
+                        
+                    </div>
+
+                    <!-- Open Deep Case Study Modal Button -->
+                    <button data-project-slug="studymate-notes-sharing-website" class="open-case-study-btn text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center space-x-1 hover:underline transition-colors">
+                        <span>Case Study</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+            
+
+            <!-- "+ Add More Projects" Card for Admin -->
+            <a href="/admin/portfolio/project/add/" target="_blank" class="rounded-2xl border-2 border-dashed border-white/10 hover:border-purple-500/40 p-8 flex flex-col items-center justify-center text-center space-y-3 group hover:bg-white/[0.02] transition-all">
+                <div class="w-12 h-12 rounded-full bg-purple-500/10 group-hover:bg-purple-500/20 text-purple-400 flex items-center justify-center transition-colors">
+                    <i data-lucide="plus" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white text-base group-hover:text-purple-300 transition-colors">+ Add More Projects</h3>
+                    <p class="text-xs text-slate-500 mt-1">Easily register new projects with complete case studies directly via Django Admin.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     8. EDUCATION SECTION
+==================================================== -->
+<section id="education" class="py-24 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-5xl mx-auto space-y-16">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Academic Background
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Education
+            </h2>
+            <p class="text-slate-400 text-sm">Formal foundation in Computer Science & Engineering.</p>
+        </div>
+
+        <div class="space-y-6">
+            
+            <div class="p-6 sm:p-8 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 shadow-xl space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">B.Tech in Computer Science &amp; Engineering</h3>
+                        <h4 class="text-sm font-semibold text-purple-400 font-mono">United Institute of Technology, Prayagraj</h4>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <span class="text-xs font-mono text-slate-300 px-3 py-1 rounded-full bg-white/5 border border-white/10 inline-block">
+                            Sep 2022 – June 2026
+                        </span>
+                        <span class="text-xs font-bold text-emerald-400 block mt-1 font-mono">CGPA: 7.4</span>
+                    </div>
+                </div>
+
+                
+                <div class="pt-2 space-y-2">
+                    <span class="text-xs font-mono uppercase text-slate-400 font-semibold tracking-wider">Relevant Coursework:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Data Structures &amp; Algorithms
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Object-Oriented Programming (OOP)
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Database Management Systems (DBMS)
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Operating Systems
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Computer Networks
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Software Engineering
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Web Technologies
+                        </span>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="p-6 sm:p-8 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 shadow-xl space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Intermediate – Class XII, Science</h3>
+                        <h4 class="text-sm font-semibold text-purple-400 font-mono">PN National Public School</h4>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <span class="text-xs font-mono text-slate-300 px-3 py-1 rounded-full bg-white/5 border border-white/10 inline-block">
+                            Apr 2021 – Mar 2022
+                        </span>
+                        <span class="text-xs font-bold text-emerald-400 block mt-1 font-mono">77%</span>
+                    </div>
+                </div>
+
+                
+                <div class="pt-2 space-y-2">
+                    <span class="text-xs font-mono uppercase text-slate-400 font-semibold tracking-wider">Relevant Coursework:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Physics
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Chemistry
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Mathematics
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Computer Science
+                        </span>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="p-6 sm:p-8 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 shadow-xl space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">High School – Class X</h3>
+                        <h4 class="text-sm font-semibold text-purple-400 font-mono">PN National Public School</h4>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <span class="text-xs font-mono text-slate-300 px-3 py-1 rounded-full bg-white/5 border border-white/10 inline-block">
+                            Apr 2019 – Mar 2020
+                        </span>
+                        <span class="text-xs font-bold text-emerald-400 block mt-1 font-mono">66%</span>
+                    </div>
+                </div>
+
+                
+                <div class="pt-2 space-y-2">
+                    <span class="text-xs font-mono uppercase text-slate-400 font-semibold tracking-wider">Relevant Coursework:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Mathematics
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Science
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Social Science
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            English
+                        </span>
+                        
+                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">
+                            Hindi
+                        </span>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     9. ACHIEVEMENTS SECTION
+==================================================== -->
+<section id="achievements" class="py-20 px-4 sm:px-8 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                Milestones & Recognition
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Achievements
+            </h2>
+            <p class="text-slate-400 text-sm">Competitive coding, sprint breakthroughs, and recognitions.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-500">2024</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">🏆 UHack Innovation Technologist</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Participated in high-intensity 24-hour hackathon sprint architecting prototype solutions under tight time constraints.</p>
+                </div>
+                <div class="pt-3 mt-3 border-t border-white/5 text-[10px] font-mono text-purple-400 uppercase">
+                    Hackathon
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-500">2024</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">🥇 Hack2Skill – Google Developers / GDG</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Engaged in Google Developer Groups collaborative sprint solving real-world algorithmic and software challenges.</p>
+                </div>
+                <div class="pt-3 mt-3 border-t border-white/5 text-[10px] font-mono text-purple-400 uppercase">
+                    Competition
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="rocket" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-500">2024</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">🚀 Softpro Full-Stack Training Completion</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Successfully engineered and deployed full-stack Django web applications and interactive interfaces during summer training.</p>
+                </div>
+                <div class="pt-3 mt-3 border-t border-white/5 text-[10px] font-mono text-purple-400 uppercase">
+                    Project
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="star" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-500">2024</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">⭐ IBM SkillsBuild AI Honor</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Achieved Grade A+ in Artificial Intelligence program covering foundational ML algorithms and data pipelines.</p>
+                </div>
+                <div class="pt-3 mt-3 border-t border-white/5 text-[10px] font-mono text-purple-400 uppercase">
+                    Certification
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     10. CERTIFICATIONS SECTION
+==================================================== -->
+<section id="certifications" class="py-24 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Credentials & Verification
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Certifications
+            </h2>
+            <p class="text-slate-400 text-sm">Verified professional courses, developer bootcamps, and hackathons.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between shadow-lg">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-white/5">
+                            Dec 2024
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                            Django Web Development – Self Paced
+                        </h3>
+                        <h4 class="text-xs font-mono text-purple-400 mt-0.5">GeeksforGeeks</h4>
+                    </div>
+
+                    
+                    <div class="text-xs text-emerald-400 font-mono">
+                        Course Completion (CEO Sandeep Jain)
+                    </div>
+                    
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-400 text-[10px]">
+                        ID: GFG-DJANGO-2024
+                    </span>
+                    <div class="flex items-center space-x-3">
+                        
+                        <a href="/media/certifications/django_web_development_geeksforgeeks.pdf" target="_blank" class="text-purple-400 hover:text-purple-300 flex items-center space-x-1" title="View Certificate Document">
+                            <span>View PDF</span>
+                            <i data-lucide="file-text" class="w-3 h-3"></i>
+                        </a>
+                        
+                        
+                        <a href="https://media.geeksforgeeks.org/courses/certificates/5c33e960633f6b520bbaa27a1cd28835.pdf" target="_blank" class="text-indigo-400 hover:text-indigo-300 flex items-center space-x-1" title="Verify Online">
+                            <span>Verify</span>
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between shadow-lg">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-white/5">
+                            Nov 2024
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                            100 Days of Interview Puzzles – Skill Up
+                        </h3>
+                        <h4 class="text-xs font-mono text-purple-400 mt-0.5">GeeksforGeeks (Nation SkillUp)</h4>
+                    </div>
+
+                    
+                    <div class="text-xs text-emerald-400 font-mono">
+                        Dedication &amp; Consistency Award
+                    </div>
+                    
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-400 text-[10px]">
+                        ID: GFG-PUZZLE-100D
+                    </span>
+                    <div class="flex items-center space-x-3">
+                        
+                        <a href="/media/certifications/100_days_interview_puzzles_geeksforgeeks.pdf" target="_blank" class="text-purple-400 hover:text-purple-300 flex items-center space-x-1" title="View Certificate Document">
+                            <span>View PDF</span>
+                            <i data-lucide="file-text" class="w-3 h-3"></i>
+                        </a>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between shadow-lg">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-white/5">
+                            Aug 2024 – Sep 2024
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                            U HACK 3.0 Ideathon – High Flyer
+                        </h3>
+                        <h4 class="text-xs font-mono text-purple-400 mt-0.5">Institution&#x27;s Innovation Council, Technovators &amp; IEEE UCER</h4>
+                    </div>
+
+                    
+                    <div class="text-xs text-emerald-400 font-mono">
+                        Certificate of Participation &amp; Innovation
+                    </div>
+                    
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-400 text-[10px]">
+                        ID: UHK03159
+                    </span>
+                    <div class="flex items-center space-x-3">
+                        
+                        <a href="/media/certifications/uhack_3_0_participation_certificate.pdf" target="_blank" class="text-purple-400 hover:text-purple-300 flex items-center space-x-1" title="View Certificate Document">
+                            <span>View PDF</span>
+                            <i data-lucide="file-text" class="w-3 h-3"></i>
+                        </a>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between shadow-lg">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-white/5">
+                            2024
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                            Artificial Intelligence
+                        </h3>
+                        <h4 class="text-xs font-mono text-purple-400 mt-0.5">IBM SkillsBuild</h4>
+                    </div>
+
+                    
+                    <div class="text-xs text-emerald-400 font-mono">
+                        Grade A+
+                    </div>
+                    
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-400 text-[10px]">
+                        ID: IBM-SB-AI
+                    </span>
+                    <div class="flex items-center space-x-3">
+                        
+                        
+                        <span class="text-slate-400 text-[11px] flex items-center space-x-1">
+                            <i data-lucide="check-circle" class="w-3 h-3 text-emerald-400"></i>
+                            <span>Completed</span>
+                        </span>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between shadow-lg">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                            <i data-lucide="terminal" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-white/5">
+                            2024
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                            Certificate of Participation
+                        </h3>
+                        <h4 class="text-xs font-mono text-purple-400 mt-0.5">Hack2Skill – Google Developers / GDG</h4>
+                    </div>
+
+                    
+                    <div class="text-xs text-emerald-400 font-mono">
+                        Google Developers Participation
+                    </div>
+                    
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-400 text-[10px]">
+                        ID: GDG-H2S
+                    </span>
+                    <div class="flex items-center space-x-3">
+                        
+                        
+                        <span class="text-slate-400 text-[11px] flex items-center space-x-1">
+                            <i data-lucide="check-circle" class="w-3 h-3 text-emerald-400"></i>
+                            <span>Completed</span>
+                        </span>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between shadow-lg">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-white/5">
+                            Sep 2024 – Oct 2024
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                            Django Full Stack Developer – Summer Training
+                        </h3>
+                        <h4 class="text-xs font-mono text-purple-400 mt-0.5">Softpro India Computer Technologies Pvt Ltd</h4>
+                    </div>
+
+                    
+                    <div class="text-xs text-emerald-400 font-mono">
+                        Summer Internship
+                    </div>
+                    
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-400 text-[10px]">
+                        ID: SP-INT-2024
+                    </span>
+                    <div class="flex items-center space-x-3">
+                        
+                        
+                        <span class="text-slate-400 text-[11px] flex items-center space-x-1">
+                            <i data-lucide="check-circle" class="w-3 h-3 text-emerald-400"></i>
+                            <span>Completed</span>
+                        </span>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/90 border border-white/10 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between shadow-lg">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                            <i data-lucide="radio" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded bg-white/5">
+                            2023
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                            IoT Workshop
+                        </h3>
+                        <h4 class="text-xs font-mono text-purple-400 mt-0.5">IoT Technical Forum</h4>
+                    </div>
+
+                    
+                    <div class="text-xs text-emerald-400 font-mono">
+                        Certificate of Completion
+                    </div>
+                    
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                    <span class="text-slate-400 text-[10px]">
+                        ID: IOT-WS
+                    </span>
+                    <div class="flex items-center space-x-3">
+                        
+                        
+                        <span class="text-slate-400 text-[11px] flex items-center space-x-1">
+                            <i data-lucide="check-circle" class="w-3 h-3 text-emerald-400"></i>
+                            <span>Completed</span>
+                        </span>
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     12. HOBBIES & INTERESTS ("BEYOND THE CODE")
+     IMPORTANT: Only shows hobbies that have a description!
+==================================================== -->
+
+<section id="hobbies" class="py-20 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Personal Life
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Beyond the Code
+            </h2>
+            <p class="text-slate-400 text-sm">Activities and passions that spark creativity outside programming.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            
+            <div class="p-5 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3 group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="code" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">💻 Coding</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Exploring open-source repositories, building side utilities, and practicing algorithm problems.</p>
+            </div>
+            
+            <div class="p-5 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3 group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">🎮 Gaming</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Strategy and immersive gaming that hones decision making and focus.</p>
+            </div>
+            
+            <div class="p-5 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3 group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">📚 Reading</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Technology articles, software engineering architectures, and self-improvement books.</p>
+            </div>
+            
+            <div class="p-5 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3 group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="music" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">🎵 Music</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Coding playlists and ambient soundtracks that power focus.</p>
+            </div>
+            
+            <div class="p-5 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3 group-hover:bg-purple-500/20 transition-colors">
+                    <i data-lucide="activity" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">🏏 Sports</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Cricket, outdoor fitness, and active sportsmanship that foster team spirit.</p>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+
+<!-- ====================================================
+     13. WHAT I VALUE
+==================================================== -->
+<section id="values" class="py-20 px-4 sm:px-8 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                Guiding Principles
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                What I Value
+            </h2>
+            <p class="text-slate-400 text-sm">Foundational values that drive my personal and professional growth.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-indigo-500/40 transition-all duration-300 group">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                        <i data-lucide="book-marked" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">Learning</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Always eager to absorb new concepts, master frameworks, and adapt to modern paradigms.</p>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-indigo-500/40 transition-all duration-300 group">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">Consistency</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Showing up every day with disciplined coding habits, thoughtful iterations, and attention to detail.</p>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-indigo-500/40 transition-all duration-300 group">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                        <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">Creativity</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Finding elegant, intuitive solutions to intricate engineering and user experience challenges.</p>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-indigo-500/40 transition-all duration-300 group">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                        <i data-lucide="puzzle" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">Problem Solving</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Tackling difficult bottlenecks by isolating root causes and architecting robust remedies.</p>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-indigo-500/40 transition-all duration-300 group">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">Teamwork</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Believing that great software is built through open discussion, mutual respect, and shared goals.</p>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-[#0c1017]/80 border border-white/5 hover:border-indigo-500/40 transition-all duration-300 group">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">Growth</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Continuously raising personal standards and using constructive feedback to level up.</p>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     14. GITHUB / CODING ACTIVITY SECTION
+==================================================== -->
+<section id="github" class="py-20 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <div class="space-y-2 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Open Source
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Developer & GitHub Activity
+            </h2>
+            <p class="text-slate-400 text-sm">Real-time developer profile & public repositories for <span class="font-mono text-purple-400 font-semibold">Abhi2701Singh</span>.</p>
+        </div>
+
+        <!-- GitHub Profile Card Widget -->
+        <div class="max-w-4xl mx-auto bg-[#0c1017]/90 rounded-2xl border border-white/10 p-6 sm:p-8 space-y-6 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
+                <div class="flex items-center space-x-4">
+                    <img id="github-avatar" src="https://github.com/identicons/Abhi2701Singh.png" alt="GitHub Profile" class="w-14 h-14 rounded-2xl border border-purple-500/30 object-cover">
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                            <span>Abhinav Singh</span>
+                            <span class="text-xs font-mono text-slate-400">(@<span id="github-user-span">Abhi2701Singh</span>)</span>
+                        </h3>
+                        <p id="github-bio" class="text-xs text-slate-400 mt-0.5">Python Full-Stack Developer | Software Developer</p>
+                    </div>
+                </div>
+                <a href="https://github.com/Abhi2701Singh" target="_blank" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center space-x-2 transition-all w-fit shadow-md shadow-purple-600/30">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span>Visit GitHub Profile</span>
+                </a>
+            </div>
+
+            <!-- GitHub Stats Grid -->
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                    <div id="github-repos-count" class="text-xl font-bold font-mono text-purple-400">Loading...</div>
+                    <div class="text-[10px] font-mono text-slate-500 uppercase mt-1">Repositories</div>
+                </div>
+                <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                    <div id="github-followers-count" class="text-xl font-bold font-mono text-indigo-400">Active</div>
+                    <div class="text-[10px] font-mono text-slate-500 uppercase mt-1">Followers</div>
+                </div>
+                <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                    <div class="text-xl font-bold font-mono text-emerald-400">Public</div>
+                    <div class="text-[10px] font-mono text-slate-500 uppercase mt-1">Status</div>
+                </div>
+            </div>
+
+            <!-- Public Repositories List -->
+            <div class="space-y-3 pt-2">
+                <h4 class="text-xs font-mono text-slate-400 uppercase tracking-wider font-semibold">Latest Repositories:</h4>
+                <div id="github-repos-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <!-- Populated dynamically via JS API -->
+                    <div class="p-3 rounded-lg bg-white/[0.02] border border-white/5 text-slate-400 font-mono text-[11px]">
+                        Connecting to GitHub API...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     15. RESUME SECTION
+==================================================== -->
+<section id="resume" class="py-24 px-4 sm:px-8 relative">
+    <div class="max-w-4xl mx-auto space-y-10 text-center">
+        <div class="space-y-2">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Curriculum Vitae
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Resume / CV
+            </h2>
+            <p class="text-slate-400 text-sm">Download or inspect my comprehensive engineering resume.</p>
+        </div>
+
+        <!-- Resume Preview Card -->
+        <div class="p-8 sm:p-10 rounded-2xl bg-[#0c1017]/90 border border-purple-500/30 shadow-2xl shadow-purple-950/30 space-y-6">
+            <div class="w-16 h-16 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto">
+                <i data-lucide="file-text" class="w-8 h-8"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-bold text-white">ABHINAV SINGH – Resume</h3>
+                <p class="text-xs font-mono text-purple-400">Python Full-Stack Developer | Softpro Intern | B.Tech CSE</p>
+                <p class="text-xs text-slate-400 max-w-md mx-auto">
+                    Contains verified coursework, project architectures, technical toolkit, and internship credentials.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                
+                <a href="/media/resume/Abhinav_Resume.pdf" target="_blank" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-xs flex items-center space-x-2 shadow-lg shadow-purple-600/30 hover:opacity-95 transition-all">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                    <span>View Resume</span>
+                </a>
+                <a href="/media/resume/Abhinav_Resume.pdf" download class="px-6 py-3 rounded-xl bg-[#141a24] hover:bg-[#1e2638] text-slate-200 font-semibold text-xs border border-white/10 flex items-center space-x-2 transition-all">
+                    <i data-lucide="download" class="w-4 h-4 text-purple-400"></i>
+                    <span>Download PDF</span>
+                </a>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     16. TESTIMONIALS & BLOG PLACEHOLDERS
+==================================================== -->
+<section id="testimonials" class="py-20 px-4 sm:px-8 bg-[#090d14]/60 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Testimonials Sub-section -->
+        <div class="space-y-6">
+            <div class="space-y-1">
+                <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase">Endorsements</span>
+                <h3 class="text-2xl font-bold text-white">Testimonials</h3>
+            </div>
+
+            <div class="space-y-4">
+                
+                <div class="p-8 rounded-2xl bg-[#0c1017]/60 border border-dashed border-white/10 text-center space-y-2">
+                    <div class="w-10 h-10 rounded-full bg-white/5 text-purple-400 flex items-center justify-center mx-auto">
+                        <i data-lucide="message-square" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-xs font-mono text-slate-300 font-semibold">No testimonials published yet.</div>
+                    <p class="text-[11px] text-slate-500 max-w-xs mx-auto">Colleague and mentor recommendations can be added directly via the admin portal.</p>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Blog Sub-section -->
+        <div class="space-y-6">
+            <div class="flex items-center justify-between">
+                <div class="space-y-1">
+                    <span class="text-xs font-mono font-bold tracking-widest text-indigo-400 uppercase">Articles</span>
+                    <h3 class="text-2xl font-bold text-white">Blog / Insights</h3>
+                </div>
+                <a href="/admin/portfolio/blogpost/add/" target="_blank" class="text-xs font-mono text-purple-400 hover:text-purple-300 flex items-center space-x-1">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Add Article</span>
+                </a>
+            </div>
+
+            
+            <!-- Initial Empty State -->
+            <div class="p-10 rounded-2xl bg-[#0c1017]/60 border border-dashed border-white/10 text-center space-y-3">
+                <div class="w-10 h-10 rounded-full bg-white/5 text-slate-400 flex items-center justify-center mx-auto">
+                    <i data-lucide="book" class="w-5 h-5"></i>
+                </div>
+                <div class="text-xs font-mono text-slate-300 font-semibold">No articles yet — check back soon.</div>
+                <p class="text-[11px] text-slate-500 max-w-xs mx-auto">Future articles covering Python, Django, Web Architecture, and Machine Learning will be published here.</p>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     17. CONTACT SECTION (STRONG FINAL CTA)
+==================================================== -->
+<section id="contact" class="py-24 px-4 sm:px-8 relative">
+    <div class="max-w-4xl mx-auto space-y-12">
+        <div class="space-y-3 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Get In Touch
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Let's Build Something Great Together.
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base font-light">
+                Have an idea, opportunity, or project in mind? Reach out and let's start a conversation.
+            </p>
+
+            <!-- Quick Direct Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a href="mailto:erabhinav2701@gmail.com" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center space-x-2 transition-all">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    <span>Send Email</span>
+                </a>
+                <a href="https://www.linkedin.com/in/abhinav-singh-303869294/" target="_blank" class="px-4 py-2 rounded-xl bg-[#141a24] hover:bg-[#1e2638] text-slate-200 text-xs font-semibold flex items-center space-x-2 transition-all border border-white/10">
+                    <i data-lucide="linkedin" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/Abhi2701Singh" target="_blank" class="px-4 py-2 rounded-xl bg-[#141a24] hover:bg-[#1e2638] text-slate-200 text-xs font-semibold flex items-center space-x-2 transition-all border border-white/10">
+                    <i data-lucide="github" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Interactive Contact Form -->
+        <div class="p-8 sm:p-10 rounded-2xl bg-[#0c1017]/95 border border-purple-500/30 shadow-2xl shadow-purple-950/40 relative">
+            <!-- Toast Feedback Notification -->
+            <div id="contact-feedback" class="hidden mb-6 p-4 rounded-xl text-xs font-mono transition-all"></div>
+
+            <form id="contact-form" class="space-y-6">
+                <input type="hidden" name="csrfmiddlewaretoken" value="b2RTszu8EFO9fUT9zcdMGazoCI7H0W64HXumtPIKIEcJ7BFYbznh6sDEc7xHd7aS">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="space-y-1.5">
+                        <label for="contact-name" class="block text-xs font-mono uppercase text-slate-400">Name *</label>
+                        <input type="text" id="contact-name" name="name" required placeholder="Your full name" class="w-full bg-[#141a24] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="contact-email" class="block text-xs font-mono uppercase text-slate-400">Email *</label>
+                        <input type="email" id="contact-email" name="email" required placeholder="your.email@example.com" class="w-full bg-[#141a24] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors">
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="contact-subject" class="block text-xs font-mono uppercase text-slate-400">Subject</label>
+                    <input type="text" id="contact-subject" name="subject" placeholder="Project Inquiry / Job Opportunity / Collaboration" class="w-full bg-[#141a24] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors">
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="contact-message" class="block text-xs font-mono uppercase text-slate-400">Message *</label>
+                    <textarea id="contact-message" name="message" rows="5" required placeholder="Write your message here..." class="w-full bg-[#141a24] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors resize-y"></textarea>
+                </div>
+
+                <div class="space-y-2">
+                    <button type="submit" id="contact-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white font-bold text-sm tracking-wide shadow-lg shadow-emerald-600/30 hover:shadow-emerald-600/50 hover:opacity-95 transition-all flex items-center justify-center space-x-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Send Message via WhatsApp</span>
+                    </button>
+                    <p class="text-[11px] font-mono text-slate-400 text-center">
+                        🚀 Submitting instantly opens WhatsApp with your message pre-formatted and ready to send!
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================
+     18. FOOTER
+==================================================== -->
+<footer class="border-t border-white/10 bg-[#06080d] py-14 px-4 sm:px-8 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <!-- Brand / Identity -->
+        <div class="md:col-span-5 space-y-3">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-indigo-600 p-[1px]">
+                    <div class="w-full h-full bg-[#0c1017] rounded-[7px] flex items-center justify-center font-mono font-bold text-xs text-purple-400">
+                        AS
+                    </div>
+                </div>
+                <span class="font-bold text-sm tracking-wider uppercase text-white">ABHINAV SINGH</span>
+            </div>
+            <p class="font-mono text-purple-400 text-xs">Python Full-Stack Developer</p>
+            <p class="text-slate-500 text-xs leading-relaxed max-w-sm">
+                Engineering reliable full-stack applications with Python, Django, and machine learning.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-4 space-y-2">
+            <span class="font-mono uppercase text-slate-300 text-xs font-semibold block mb-3">Quick Navigation</span>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <a href="#about" class="hover:text-purple-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-purple-400 transition-colors">Skills</a>
+                <a href="#experience" class="hover:text-purple-400 transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-purple-400 transition-colors">Projects</a>
+                <a href="#education" class="hover:text-purple-400 transition-colors">Education</a>
+                <a href="#contact" class="hover:text-purple-400 transition-colors">Contact</a>
+            </div>
+        </div>
+
+        <!-- Social & Admin Links -->
+        <div class="md:col-span-3 space-y-3">
+            <span class="font-mono uppercase text-slate-300 text-xs font-semibold block">Social & Connect</span>
+            <div class="flex flex-col space-y-1.5 text-xs">
+                <a href="https://github.com/Abhi2701Singh" target="_blank" class="hover:text-purple-400 flex items-center space-x-2">
+                    <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/abhinav-singh-303869294/" target="_blank" class="hover:text-purple-400 flex items-center space-x-2">
+                    <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="mailto:erabhinav2701@gmail.com" class="hover:text-purple-400 flex items-center space-x-2">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    <span>Email Direct</span>
+                </a>
+                <a href="#contact" class="hover:text-emerald-400 flex items-center space-x-2">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span class="text-emerald-400">WhatsApp Chat</span>
+                </a>
+                <a href="/admin/" target="_blank" class="hover:text-purple-400 flex items-center space-x-2 pt-2 text-slate-500">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span class="font-mono">Admin Portal</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="max-w-7xl mx-auto pt-8 mt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px]">
+        <p>© 2026 ABHINAV SINGH. All rights reserved.</p>
+        <p class="font-mono mt-2 sm:mt-0">Built with Django & Tailwind CSS</p>
+    </div>
+</footer>
+
+    </main>
+
+    <!-- FLOATING AI ASSISTANT TRIGGER BUTTON -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <button id="ai-assistant-toggle" class="group flex items-center space-x-2.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white shadow-xl shadow-purple-600/30 hover:shadow-purple-600/50 hover:scale-105 transition-all duration-300 border border-white/20">
+            <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+            </span>
+            <span class="font-semibold text-xs tracking-wide">Ask About Abhinav</span>
+            <span class="text-base">🤖</span>
+        </button>
+    </div>
+
+    <!-- AI ASSISTANT CHAT DRAWER / WINDOW -->
+    <div id="ai-chat-window" class="fixed bottom-20 right-6 w-[92vw] sm:w-[420px] h-[520px] max-h-[80vh] bg-[#0c1017]/95 backdrop-blur-2xl rounded-2xl border border-purple-500/30 shadow-2xl shadow-purple-950/60 z-50 flex-col overflow-hidden transition-all duration-300 transform scale-95 opacity-0 pointer-events-none flex">
+        <!-- Chat Header -->
+        <div class="px-5 py-3.5 bg-[#141a24] border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm">
+                    🤖
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold text-white tracking-wider flex items-center space-x-1.5">
+                        <span>PORTFOLIO AI ASSISTANT</span>
+                        <span class="text-[9px] font-mono text-purple-400 uppercase px-1.5 py-0.2 bg-purple-500/10 rounded">LIVE</span>
+                    </h4>
+                    <p class="text-[10px] text-slate-400">Strictly answers from Abhinav's verified records</p>
+                </div>
+            </div>
+            <button id="ai-chat-close" class="text-slate-400 hover:text-white p-1 rounded-md hover:bg-white/10 transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Chat Messages Container -->
+        <div id="ai-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 font-sans text-xs">
+            <div class="flex items-start space-x-2">
+                <div class="w-6 h-6 rounded-full bg-purple-600/30 flex items-center justify-center text-xs text-purple-300 flex-shrink-0">🤖</div>
+                <div class="bg-[#141a24] border border-white/5 p-3 rounded-2xl rounded-tl-sm text-slate-300 leading-relaxed max-w-[85%]">
+                    Hello! I am Abhinav's Portfolio Assistant. How can I help you today?
+                    <div class="mt-2 flex flex-wrap gap-1.5">
+                        <button class="ai-quick-btn text-[10px] bg-purple-950/60 hover:bg-purple-900/80 text-purple-300 px-2 py-1 rounded border border-purple-500/20 transition-all">Technologies known?</button>
+                        <button class="ai-quick-btn text-[10px] bg-purple-950/60 hover:bg-purple-900/80 text-purple-300 px-2 py-1 rounded border border-purple-500/20 transition-all">Tell me about projects</button>
+                        <button class="ai-quick-btn text-[10px] bg-purple-950/60 hover:bg-purple-900/80 text-purple-300 px-2 py-1 rounded border border-purple-500/20 transition-all">Softpro Experience?</button>
+                        <button class="ai-quick-btn text-[10px] bg-purple-950/60 hover:bg-purple-900/80 text-purple-300 px-2 py-1 rounded border border-purple-500/20 transition-all">Education & CGPA?</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form id="ai-chat-form" class="p-3 bg-[#141a24]/80 border-t border-white/10 flex items-center space-x-2">
+            <input type="hidden" name="csrfmiddlewaretoken" value="b2RTszu8EFO9fUT9zcdMGazoCI7H0W64HXumtPIKIEcJ7BFYbznh6sDEc7xHd7aS">
+            <input type="text" id="ai-chat-input" placeholder="Ask anything about Abhinav's portfolio..." class="flex-1 bg-[#0c1017] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors">
+            <button type="submit" class="p-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white transition-colors flex items-center justify-center shadow-md shadow-purple-600/30">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- DEVELOPER TERMINAL MODAL (EASTER EGG) -->
+    <div id="terminal-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+        <div class="w-full max-w-2xl bg-[#090d14] rounded-xl border border-purple-500/40 shadow-2xl shadow-purple-900/30 overflow-hidden font-mono text-xs">
+            <!-- Terminal Header -->
+            <div class="bg-[#121824] px-4 py-2.5 flex items-center justify-between border-b border-white/10">
+                <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block cursor-pointer" id="terminal-close-dot"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+                    <span class="ml-2 text-slate-400 text-[11px]">abhinav@dev-terminal:~ (zsh)</span>
+                </div>
+                <button id="terminal-modal-close" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Terminal Output Area -->
+            <div id="terminal-output" class="p-4 h-72 sm:h-80 overflow-y-auto space-y-2 text-slate-300 select-text">
+                <p class="text-purple-400 font-semibold">Welcome to Abhinav Singh's Interactive Developer Terminal [v2.0.0]</p>
+                <p class="text-slate-400">Type <span class="text-emerald-400 font-bold">help</span> to view available commands.</p>
+                <div class="border-b border-white/5 my-2"></div>
+            </div>
+
+            <!-- Terminal Command Prompt Line -->
+            <form id="terminal-form" class="bg-[#0e1420] px-4 py-2.5 flex items-center space-x-2 border-t border-white/10">
+                <span class="text-emerald-400 font-bold">$</span>
+                <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" class="flex-1 bg-transparent text-purple-200 outline-none border-none font-mono text-xs placeholder-slate-600" placeholder="Type a command (e.g. whoami, skills, projects, contact)...">
+            </form>
+        </div>
+    </div>
+
+    <!-- CASE STUDY DETAIL MODAL -->
+    <div id="case-study-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[100] hidden items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="w-full max-w-4xl bg-[#0c1017] border border-purple-500/40 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-[#141a24] border-b border-white/10 flex items-center justify-between sticky top-0 z-10">
+                <div>
+                    <span id="modal-category-badge" class="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Case Study</span>
+                    <h3 id="modal-project-title" class="text-lg sm:text-xl font-bold text-white mt-1">Project Title</h3>
+                </div>
+                <button id="case-study-close" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-300 leading-relaxed">
+                <!-- Short Description Banner -->
+                <div id="modal-desc-banner" class="p-4 rounded-xl bg-purple-950/20 border border-purple-500/20 text-purple-200 text-sm"></div>
+
+                <!-- Structured Deep Dive Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Problem -->
+                    <div class="p-4 rounded-xl bg-[#141a24] border border-white/5">
+                        <div class="flex items-center space-x-2 text-rose-400 font-semibold mb-2">
+                            <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                            <h4>The Problem</h4>
+                        </div>
+                        <p id="modal-problem" class="text-xs text-slate-300"></p>
+                    </div>
+
+                    <!-- Idea & Concept -->
+                    <div class="p-4 rounded-xl bg-[#141a24] border border-white/5">
+                        <div class="flex items-center space-x-2 text-amber-400 font-semibold mb-2">
+                            <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                            <h4>The Idea</h4>
+                        </div>
+                        <p id="modal-idea" class="text-xs text-slate-300"></p>
+                    </div>
+
+                    <!-- Solution -->
+                    <div class="p-4 rounded-xl bg-[#141a24] border border-white/5">
+                        <div class="flex items-center space-x-2 text-emerald-400 font-semibold mb-2">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            <h4>The Solution</h4>
+                        </div>
+                        <p id="modal-solution" class="text-xs text-slate-300"></p>
+                    </div>
+
+                    <!-- Architecture -->
+                    <div class="p-4 rounded-xl bg-[#141a24] border border-white/5">
+                        <div class="flex items-center space-x-2 text-cyan-400 font-semibold mb-2">
+                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                            <h4>Architecture & Design</h4>
+                        </div>
+                        <p id="modal-architecture" class="text-xs text-slate-300"></p>
+                    </div>
+                </div>
+
+                <!-- Tech Stack & Features -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-mono font-bold tracking-wider text-purple-400 uppercase">Technologies & Tools</h4>
+                    <div id="modal-tech-stack" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-mono font-bold tracking-wider text-purple-400 uppercase">Key Features</h4>
+                    <ul id="modal-features-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></ul>
+                </div>
+
+                <!-- Data Analyzed (if applicable) -->
+                <div id="modal-data-analyzed-container" class="space-y-2 hidden">
+                    <h4 class="text-xs font-mono font-bold tracking-wider text-purple-400 uppercase">Data Variables Analyzed</h4>
+                    <div id="modal-data-analyzed" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Implementation & Challenges -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-white/5">
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-semibold text-white flex items-center space-x-2">
+                            <i data-lucide="code" class="w-4 h-4 text-purple-400"></i>
+                            <span>Implementation Highlights</span>
+                        </h4>
+                        <p id="modal-implementation" class="text-xs text-slate-400"></p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-semibold text-white flex items-center space-x-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400"></i>
+                            <span>Challenges Overcome</span>
+                        </h4>
+                        <p id="modal-challenges" class="text-xs text-slate-400"></p>
+                    </div>
+                </div>
+
+                <!-- Results & Learnings -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-semibold text-white flex items-center space-x-2">
+                            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Results & Impact</span>
+                        </h4>
+                        <p id="modal-results" class="text-xs text-slate-400"></p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-semibold text-white flex items-center space-x-2">
+                            <i data-lucide="book-open" class="w-4 h-4 text-indigo-400"></i>
+                            <span>What I Learned</span>
+                        </h4>
+                        <p id="modal-learnings" class="text-xs text-slate-400"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer Links -->
+            <div class="px-6 py-3.5 bg-[#141a24] border-t border-white/10 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <a id="modal-demo-btn" href="#" target="_blank" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center space-x-1.5 transition-all">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        <span>Live Demo</span>
+                    </a>
+                    <a id="modal-github-btn" href="#" target="_blank" class="px-4 py-2 rounded-lg bg-[#1e2638] hover:bg-[#2b364e] text-slate-200 text-xs font-semibold flex items-center space-x-1.5 transition-all border border-white/10">
+                        <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                        <span>GitHub Repository</span>
+                    </a>
+                </div>
+                <button id="modal-close-bottom" class="text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded hover:bg-white/5 transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="back-to-top" title="Back to top" class="fixed bottom-6 left-6 z-40 w-10 h-10 rounded-full bg-[#141a24]/90 backdrop-blur-md border border-white/10 hover:border-purple-500/50 text-slate-300 hover:text-white flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 shadow-lg">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+
+    <!-- Project Data Script Tag (Embedded JSON for fast modal opening) -->
+    <script id="projects-data" type="application/json">
+        [
+            
+            {
+                "id": 1,
+                "title": "Disaster Prediction and Awareness System",
+                "slug": "disaster\u002Dprediction\u002Dand\u002Dawareness\u002Dsystem",
+                "category": "aiml",
+                "category_label": "AI / ML \u0026 Climate",
+                "short_description": "Machine\u002Dlearning based system for predicting flood and cyclone risks using historical and real\u002Dtime weather data.",
+                "problem": "Natural calamities such as floods and cyclones inflict immense loss on human lives and infrastructure due to delayed meteorological alerts and fragmented warning distribution.",
+                "idea": "Leverage supervised machine learning models to analyze multi\u002Dvariable atmospheric data, identify dangerous patterns, and generate rapid early warnings for vulnerable areas.",
+                "solution": "An intelligent predictive system that inputs atmospheric parameters, calculates disaster risk probabilities, classifies incident severity, and surfaces real\u002Dtime early alerts.",
+                "architecture": "Meteorological Data Ingestion \u002D\u003E Feature Cleaning \u0026 Normalization \u002D\u003E Random Forest \u0026 Gradient Boosting Classifier Models \u002D\u003E Probability \u0026 Severity Assessment Engine \u002D\u003E Web\u002Dbased Warning Dashboard.",
+                "technologies": "Python, Random Forest, Gradient Boosting, NumPy, Pandas, Scikit\u002Dlearn",
+                "features": ["Disaster probability prediction","Severity prediction","Weather data analysis","Early warning alerts"],
+                "data_analyzed": ["Rainfall","Humidity","Temperature","Wind Speed","Pressure"],
+                "implementation": "Processed meteorological records with NumPy and Pandas. Implemented and benchmarked Random Forest and Gradient Boosting algorithms to optimize classification recall and prevent false negatives in danger alerts.",
+                "challenges": "Handling imbalanced historical disaster event records and non\u002Dlinear interactions across atmospheric conditions.",
+                "results": "Delivered dependable disaster risk categorization with high sensitivity to extreme weather indicators.",
+                "learnings": "Gained deep understanding of machine learning ensemble techniques, climate feature engineering, and designing responsive risk alerts.",
+                "live_demo_url": "",
+                "github_url": "https://github.com/Abhi2701singh/ML"
+            },
+            
+            {
+                "id": 5,
+                "title": "EduManage – Multi\u002DSchool ERP Platform",
+                "slug": "edumanage\u002Dmulti\u002Dschool\u002Derp",
+                "category": "django",
+                "category_label": "Django Multi\u002DSchool ERP",
+                "short_description": "Comprehensive multi\u002Dschool ERP management system deployed on Cloudflare with admissions, attendance, fees, examinations, and role\u002Dbased portals.",
+                "problem": "Managing educational institutions involves complex logistical overhead—fragmented student records, paper attendance, slow fee reconciliation, and disconnected portals for administrators, teachers, students, and parents.",
+                "idea": "Develop an all\u002Din\u002Done multi\u002Dtenant School ERP architecture that unifies schools, academics, attendance, examinations, homework, and fee processing under a single high\u002Dperformance web platform.",
+                "solution": "Built EduManage with Django and modular apps (Schools, Students, Teachers, Academics, Attendance, Fees, Examinations, Homework, Dashboard), equipped with multi\u002Dschool tenancy, secure role authentication, and deployed to Cloudflare Pages.",
+                "architecture": "Django Modular Architecture (10+ Specialized Domain Apps: Schools, Accounts, Students, Teachers, Academics, Attendance, Fees, Examinations, Homework, Dashboard) \u002D\u003E Relational Database ORM \u002D\u003E Multi\u002DSchool RBAC Middleware \u002D\u003E Cloudflare Tunnel / Pages Deployment.",
+                "technologies": "Django, Python, HTML5, CSS3, Bootstrap 5, JavaScript, SQLite / MySQL, Cloudflare Pages, Cloudflare Tunnel",
+                "features": ["Multi\u002DSchool Management \u0026 Central Admin Dashboard","Student Information System (SIS) \u0026 Admission Workflows","Teacher \u0026 Faculty Profile Portals","Daily Attendance Tracking with Real\u002DTime Analytics","Fee Billing, Invoicing \u0026 Digital Receipt Generation","Examination Schedules, Marks Entry \u0026 Automated Report Cards","Homework \u0026 Assignment Submission Management","Role\u002DBased Access Control (Admin, Teacher, Student, Parent)"],
+                "data_analyzed": ["Multi\u002DSchool Enrollment Statistics","Attendance Rates \u0026 Absenteeism Trends","Fee Collections \u0026 Outstanding Balances","Examination Performance \u0026 Grade Distributions"],
+                "implementation": "Structured 10 decoupled Django applications with clean foreign\u002Dkey relationships, custom dashboard analytics, session\u002Dbased role authorization, and Cloudflare Pages serverless edge tunnel integration.",
+                "challenges": "Enforcing multi\u002Dschool data isolation, managing cross\u002Dapp model dependencies, and architecting a seamless build and tunnel pipeline for Cloudflare Pages.",
+                "results": "Delivered a fully responsive, enterprise\u002Dgrade multi\u002Dschool platform with zero downtime, instant load times on Cloudflare Pages, and centralized management across departments.",
+                "learnings": "Mastered large\u002Dscale modular Django design, enterprise multi\u002Dtenant database modeling, Cloudflare Pages deployment workflows, and building production\u002Dready ERP portals.",
+                "live_demo_url": "https://edumanage\u002Dschool\u002Derp.pages.dev",
+                "github_url": "https://github.com/Abhi2701singh/school\u002Derp"
+            },
+            
+            {
+                "id": 3,
+                "title": "3D Temple Run: Relic Odyssey",
+                "slug": "3d\u002Dtemple\u002Drun\u002Drelic\u002Dodyssey",
+                "category": "game",
+                "category_label": "3D WebGL \u0026 Game Dev",
+                "short_description": "Next\u002Dgeneration 3D ancient jungle endless runner game built with Three.js (WebGL) and procedural Web Audio API.",
+                "problem": "High\u002Dperformance 3D web games often suffer from heavy asset bundles, slow load times on mobile, sluggish controls, and external audio file lag.",
+                "idea": "Build a zero\u002Ddependency, lightweight 3D endless runner running at 60 FPS in any browser with procedural audio synthesis and progressive biome shifts.",
+                "solution": "Developed a complete 3D endless runner utilizing Three.js featuring 5 dynamic biomes, procedural obstacle generation, 3\u002Dlane physics, character unlocks, and real\u002Dtime audio synthesis.",
+                "architecture": "Three.js Render Loop \u002D\u003E Procedural Biome \u0026 Obstacle Generator \u002D\u003E Raycasting Hitbox Collision Engine \u002D\u003E Web Audio API Sound Synthesizer \u002D\u003E Touch/Keyboard Event Listeners \u002D\u003E LocalStorage High\u002DScore Tracker.",
+                "technologies": "JavaScript (ES6+), Three.js, WebGL, Web Audio API, HTML5 Canvas, CSS3, Cloudflare Pages",
+                "features": ["5 Dynamic Biomes (Emerald Jungle, Lost Temple, Crystal Cave, Lava Ruins, Sky Bridge)","Procedural Web Audio Engine Generating Real\u002DTime Percussion \u0026 Synths","Smooth Jumping, Sliding \u0026 3\u002DLane Switching Physics","Responsive Touch Swipe Gestures \u0026 Keyboard Controls","Collectible Engine with Magnetic Coins \u0026 Ruby Gems","Shop System with 5 Characters \u0026 3 Companion Pets"],
+                "data_analyzed": ["Distance Run","Coins Collected","Ruby Gems Picked","FPS Performance Benchmarks","Collision Hitbox Accuracy"],
+                "implementation": "Constructed procedural 3D obstacle meshes, dynamic atmospheric fog transitions, raycast collision detection, and zero\u002DMP3 code\u002Dsynthesized audio using Web Audio oscillators.",
+                "challenges": "Maintaining 60 FPS frame rates on low\u002Dend mobile devices while rendering multi\u002Dlight scenes, dynamic shadows, and particle effects.",
+                "results": "Delivered a fluid, zero\u002Dinstall 3D gaming experience deployed globally on Cloudflare Pages with instantaneous initial load times.",
+                "learnings": "Mastered 3D scene graphs, procedural mesh generation, WebGL rendering loops, audio synthesis, and mobile touch gesture optimization.",
+                "live_demo_url": "https://3d\u002Dtemple\u002Drun.pages.dev",
+                "github_url": "https://github.com/Abhi2701singh/temple_run_game"
+            },
+            
+            {
+                "id": 2,
+                "title": "StudyMate – Notes Sharing Website",
+                "slug": "studymate\u002Dnotes\u002Dsharing\u002Dwebsite",
+                "category": "django",
+                "category_label": "Django Full\u002DStack",
+                "short_description": "A web platform for sharing and managing engineering notes.",
+                "problem": "Engineering students often face difficulties finding verified, organized study materials and lecture notes across various semesters and academic subjects.",
+                "idea": "Create a unified, community\u002Ddriven academic portal where students and instructors can systematically upload, discover, and download quality lecture notes.",
+                "solution": "A robust Django\u002Dpowered web portal providing authenticated access, organized academic hierarchies, search capabilities, and reliable document distribution.",
+                "architecture": "Django MVC Architecture \u002D\u003E Relational ORM Models (Subject, Semester, User, Document) \u002D\u003E Role\u002DBased Auth Middleware \u002D\u003E Responsive Bootstrap Templates \u0026 Static File Pipeline.",
+                "technologies": "Django, HTML, CSS, Bootstrap, Database (SQLite / MySQL), Python",
+                "features": ["Secure authentication","Admin\u002Dbased content management","Responsive interface","Note upload","Note download","Categorized notes"],
+                "data_analyzed": [],
+                "implementation": "Configured custom Django user models, file upload verification endpoints, and categorized document filters with an administrative review portal.",
+                "challenges": "Handling secure file uploads, preventing unverified file formats, and designing a lightweight, fast\u002Dloading responsive UI for mobile devices.",
+                "results": "Created an intuitive, responsive academic platform streamlining resource discovery for students.",
+                "learnings": "Mastered Django\u0027s file handling mechanisms, security best practices, model relationships, and production UI styling.",
+                "live_demo_url": "",
+                "github_url": "https://github.com/Abhi2701singh/StudyMate"
+            }
+            
+        ]
+    </script>
+
+    <!-- Custom Main JS -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
