@@ -26,32 +26,34 @@ class Command(BaseCommand):
             id=1,
             defaults={
                 "name": "ABHINAV SINGH",
-                "roles": "Python Full-Stack Developer | Software Developer | Problem Solver",
+                "roles": "Python & Django Developer | Full-Stack Developer | Problem Solver",
                 "hero_greeting": "Hi, I'm Abhinav Singh 👋",
-                "hero_tagline": "Python Full-Stack Developer",
-                "hero_intro": "Aspiring Software Developer passionate about Full-Stack Development, Problem-Solving and building impactful software solutions.",
+                "hero_tagline": "Python & Django Developer | Full-Stack Developer",
+                "hero_intro": "Software Developer with a strong foundation in Python and Django, and hands-on experience in developing web applications. Skilled in HTML, CSS, JavaScript, Bootstrap, Flask, MySQL, and SQLite.",
                 "about_title": "More Than Just Code.",
-                "about_intro": "I am an aspiring Software Developer passionate about Full-Stack Development, Problem-Solving and building impactful software solutions. I specialize in crafting robust backend architectures with Python and Django and designing seamless web applications.",
-                "about_journey": "Undergraduate Computer Science Engineer at United Institute of Technology with practical hands-on experience in Django full-stack web development and machine learning.",
+                "about_intro": "Software Developer with a strong foundation in Python and Django, and hands-on experience in developing web applications. Skilled in HTML, CSS, JavaScript, Bootstrap, Flask, MySQL, and SQLite. Familiar with data handling using NumPy and Pandas, along with GitHub and VS Code. Interested in building practical, user-friendly applications while continuously improving technical and problem-solving skills.",
+                "about_journey": "Undergraduate Computer Science Engineer at United Institute of Technology (AKTU) with practical hands-on experience in Django full-stack web development, automation, and machine learning.",
                 "about_motivation": "Driven by solving real-world challenges through clean software architecture, reliable backend systems, and continuous learning.",
                 "location": "Prayagraj, Uttar Pradesh, India",
-                "current_role": "Python Full-Stack Developer & Software Engineer",
+                "current_role": "Python & Django Full-Stack Developer",
                 "availability": "Available for Full-Stack & Software Engineering Roles",
                 "interests": "Full-Stack Web Architecture, Machine Learning, System Design, Problem Solving, Open Source",
+                "resume_file": "resume/Abhinav_Resume.pdf",
+                "resume_view_link": "https://drive.google.com/file/d/1rAC0lv-pYXRut90e3lMX8uBRM2q2GsfN/view?usp=sharing",
                 "github_url": "https://github.com/Abhi2701Singh",
                 "github_username": "Abhi2701Singh",
                 "linkedin_url": "https://www.linkedin.com/in/abhinav-singh-303869294/",
                 "email": "erabhinav2701@gmail.com",
                 "phone": "",
-                "meta_description": "Official portfolio of Abhinav Singh - Python Full-Stack Developer, Software Developer, and Problem Solver."
+                "meta_description": "Official portfolio of Abhinav Singh - Python & Django Full-Stack Developer, Software Developer, and Problem Solver."
             }
         )
         self.stdout.write(self.style.SUCCESS("Updated Profile with clean real data"))
 
         # 3. Stats
         stats_data = [
-            {"label": "Projects", "value": "4+", "suffix": "", "icon": "folder-git-2", "order": 1},
-            {"label": "Technologies", "value": "10+", "suffix": "", "icon": "cpu", "order": 2},
+            {"label": "Projects", "value": "5+", "suffix": "", "icon": "folder-git-2", "order": 1},
+            {"label": "Technologies", "value": "12+", "suffix": "", "icon": "cpu", "order": 2},
             {"label": "Hackathons", "value": "2+", "suffix": "", "icon": "zap", "order": 3},
             {"label": "Certifications", "value": "7+", "suffix": "", "icon": "award", "order": 4},
         ]
@@ -137,6 +139,15 @@ class Command(BaseCommand):
                     {"name": "GitHub", "description": "Version control, branching, and team collaboration", "level": "Proficient", "icon_class": "github", "order": 1},
                     {"name": "VS Code", "description": "Primary integrated development environment and tooling", "level": "Proficient", "icon_class": "code-2", "order": 2},
                 ]
+            },
+            {
+                "name": "AI-Assisted Development & Automation",
+                "order": 6,
+                "skills": [
+                    {"name": "ChatGPT & Antigravity", "description": "AI-assisted coding, debugging, code analysis, and rapid feature development", "level": "Advanced", "icon_class": "bot", "order": 1},
+                    {"name": "Prompt Engineering", "description": "Structured prompting for code generation, documentation, and system design", "level": "Advanced", "icon_class": "sparkles", "order": 2},
+                    {"name": "Playwright & RPA", "description": "Headless browser automation and Chrome DevTools Protocol (CDP)", "level": "Proficient", "icon_class": "cpu", "order": 3},
+                ]
             }
         ]
 
@@ -173,15 +184,15 @@ class Command(BaseCommand):
             company="Softpro India Computer Technologies Pvt Ltd",
             role="Django Full Stack Developer – Summer Training",
             defaults={
-                "duration": "Sep 2024 – Oct 2024",
+                "duration": "Sep 2024 – Nov 2024",
                 "location": "Lucknow, India / Hybrid",
                 "description": "Intensive summer training and development program focusing on building robust full-stack web applications with Python and Django.",
                 "responsibilities": (
-                    "Developed Django-based applications\n"
-                    "Improved UI/UX\n"
-                    "Implemented responsive web pages using HTML, CSS, JavaScript and Bootstrap"
+                    "Developed and worked on Django-based web applications using Python, focusing on backend development, application functionality, and smooth integration between different components.\n"
+                    "Designed and implemented responsive web pages using HTML, CSS, JavaScript, and Bootstrap, with attention to clean layouts and user-friendly interfaces.\n"
+                    "Worked on improving the overall UI/UX of web applications while gaining practical experience in full-stack development, debugging, and implementing application features."
                 ),
-                "technologies": "Django, Python, HTML, CSS, JavaScript, Bootstrap, SQLite",
+                "technologies": "Python, Django, HTML, CSS, JavaScript, Bootstrap, Flask, MySQL, SQLite",
                 "achievements": "Engineered responsive Django web applications and optimized interface performance across devices.",
                 "order": 1,
             }
@@ -193,36 +204,35 @@ class Command(BaseCommand):
         Project.objects.filter(slug="school-erp-institutional-management-platform").delete()
 
         Project.objects.update_or_create(
-            slug="disaster-prediction-and-awareness-system",
+            slug="studymate-notes-sharing-website",
             defaults={
-                "title": "Disaster Prediction and Awareness System",
-                "category": "aiml",
-                "category_label": "AI / ML & Climate",
-                "short_description": "Machine-learning based system for predicting flood and cyclone risks using historical and real-time weather data.",
-                "problem": "Natural calamities such as floods and cyclones inflict immense loss on human lives and infrastructure due to delayed meteorological alerts and fragmented warning distribution.",
-                "idea": "Leverage supervised machine learning models to analyze multi-variable atmospheric data, identify dangerous patterns, and generate rapid early warnings for vulnerable areas.",
-                "solution": "An intelligent predictive system that inputs atmospheric parameters, calculates disaster risk probabilities, classifies incident severity, and surfaces real-time early alerts.",
-                "architecture": "Meteorological Data Ingestion -> Feature Cleaning & Normalization -> Random Forest & Gradient Boosting Classifier Models -> Probability & Severity Assessment Engine -> Web-based Warning Dashboard.",
-                "technologies": "Python, Random Forest, Gradient Boosting, NumPy, Pandas, Scikit-learn",
+                "title": "StudyMate – Engineering Notes & Academic Resource Platform",
+                "category": "django",
+                "category_label": "Django Full-Stack & Academic",
+                "short_description": "Full-stack academic platform built using Django & Bootstrap 5 to organize university notes and Quantum series across 4 academic years with drag-and-drop uploads and instant search.",
+                "problem": "Engineering students across semesters struggled to locate organized, subject-specific university notes, previous year question papers, and Quantum series in a structured repository.",
+                "idea": "Create a lightweight, highly structured web portal where students can instantly filter notes by year, semester, and subject, while authorized student contributors can upload resources.",
+                "solution": "Engineered a responsive Django web platform with categorized year-wise modules, smart dependency pickers for subjects, drag-and-drop document upload workflows, and client-side instant search filtering.",
+                "architecture": "Full-stack Django MVC architecture deployed on Vercel with WhiteNoise for efficient static asset streaming, SQLite database, and automated CI/CD via GitHub.",
+                "technologies": "Python, Django, JavaScript, Bootstrap 5, SQLite, WhiteNoise, Vercel, Git",
                 "features": (
-                    "Disaster probability prediction\n"
-                    "Severity prediction\n"
-                    "Weather data analysis\n"
-                    "Early warning alerts"
+                    "Organize university notes and Quantum series across 4 academic years\n"
+                    "Interactive upload workflow with drag-and-drop file inputs and dynamic APIs for subject-chapter dependency selection\n"
+                    "Enhanced Django Admin with model inlines, auto-assigned uploaders, and role-based access for fast content management\n"
+                    "Real-time client search for instant note filtering\n"
+                    "Deployed 24/7 on Vercel with automated GitHub CI/CD"
                 ),
                 "data_analyzed": (
-                    "Rainfall\n"
-                    "Humidity\n"
-                    "Temperature\n"
-                    "Wind Speed\n"
-                    "Pressure"
+                    "Subject & Chapter Hierarchies\n"
+                    "File Type & Size Validation Records\n"
+                    "Search Query Frequency & Trends"
                 ),
-                "implementation": "Processed meteorological records with NumPy and Pandas. Implemented and benchmarked Random Forest and Gradient Boosting algorithms to optimize classification recall and prevent false negatives in danger alerts.",
-                "challenges": "Handling imbalanced historical disaster event records and non-linear interactions across atmospheric conditions.",
-                "results": "Delivered dependable disaster risk categorization with high sensitivity to extreme weather indicators.",
-                "learnings": "Gained deep understanding of machine learning ensemble techniques, climate feature engineering, and designing responsive risk alerts.",
-                "live_demo_url": "",
-                "github_url": "https://github.com/Abhi2701singh/ML",
+                "implementation": "Configured dynamic Django form dependencies, drag-and-drop file inputs, real-time client search filtering, WhiteNoise static file streaming, and Vercel serverless deployment.",
+                "challenges": "Managing cross-dependent foreign keys (Subject -> Chapter -> Notes) dynamically without page reloads, and handling serverless static/media asset delivery.",
+                "results": "Deployed production portal serving categorized study resources, reducing resource discovery time for engineering students from minutes to seconds.",
+                "learnings": "Mastered dynamic Django form dependencies, client-side real-time filtering, WhiteNoise static file optimization, and Vercel serverless deployment.",
+                "live_demo_url": "https://studymate-tawny.vercel.app",
+                "github_url": "https://github.com/Abhi2701singh/StudyMate",
                 "is_featured": True,
                 "order": 1,
             }
@@ -233,22 +243,19 @@ class Command(BaseCommand):
             defaults={
                 "title": "EduManage – Multi-School ERP Platform",
                 "category": "django",
-                "category_label": "Django Multi-School ERP",
-                "short_description": "Comprehensive multi-school ERP management system deployed on Cloudflare with admissions, attendance, fees, examinations, and role-based portals.",
+                "category_label": "Django / Multi-Tenant SaaS",
+                "short_description": "Multi-school operations management SaaS ERP engineered with Django and PostgreSQL, enabling multiple schools to run securely on a single platform with strict tenant isolation and 5 role-based portals.",
                 "problem": "Managing educational institutions involves complex logistical overhead—fragmented student records, paper attendance, slow fee reconciliation, and disconnected portals for administrators, teachers, students, and parents.",
                 "idea": "Develop an all-in-one multi-tenant School ERP architecture that unifies schools, academics, attendance, examinations, homework, and fee processing under a single high-performance web platform.",
                 "solution": "Built EduManage with Django and modular apps (Schools, Students, Teachers, Academics, Attendance, Fees, Examinations, Homework, Dashboard), equipped with multi-school tenancy, secure role authentication, and deployed to Cloudflare Pages.",
                 "architecture": "Django Modular Architecture (10+ Specialized Domain Apps: Schools, Accounts, Students, Teachers, Academics, Attendance, Fees, Examinations, Homework, Dashboard) -> Relational Database ORM -> Multi-School RBAC Middleware -> Cloudflare Tunnel / Pages Deployment.",
-                "technologies": "Django, Python, HTML5, CSS3, Bootstrap 5, JavaScript, SQLite / MySQL, Cloudflare Pages, Cloudflare Tunnel",
+                "technologies": "Python, Django, Django REST Framework, PostgreSQL, Bootstrap 5, Cloudflare",
                 "features": (
-                    "Multi-School Management & Central Admin Dashboard\n"
-                    "Student Information System (SIS) & Admission Workflows\n"
-                    "Teacher & Faculty Profile Portals\n"
-                    "Daily Attendance Tracking with Real-Time Analytics\n"
-                    "Fee Billing, Invoicing & Digital Receipt Generation\n"
-                    "Examination Schedules, Marks Entry & Automated Report Cards\n"
-                    "Homework & Assignment Submission Management\n"
-                    "Role-Based Access Control (Admin, Teacher, Student, Parent)"
+                    "Multi-Tenant Architecture: Scalable SaaS ERP using Django & PostgreSQL with strict tenant-level data isolation\n"
+                    "Role-Based Access Control (RBAC): 5 dedicated role portals (Super Admin, Principal, Teachers, Students, Parents) with custom session authentication\n"
+                    "End-to-End Academic Modules: Automated student admissions with dynamic login credential generation (Name / DOB), attendance, timetable, exams, fees\n"
+                    "RESTful APIs & Responsive UI: Built using Django REST Framework (DRF) and mobile-first Bootstrap 5 interface\n"
+                    "Fee Billing, Invoicing & Digital Receipt Generation with dues tracking"
                 ),
                 "data_analyzed": (
                     "Multi-School Enrollment Statistics\n"
@@ -264,6 +271,41 @@ class Command(BaseCommand):
                 "github_url": "https://github.com/Abhi2701singh/school-erp",
                 "is_featured": True,
                 "order": 2,
+            }
+        )
+
+        Project.objects.update_or_create(
+            slug="omnicart-autonomous-quick-commerce-price-intelligence",
+            defaults={
+                "title": "OmniCart — Autonomous Quick-Commerce & Price Intelligence Engine",
+                "category": "web",
+                "category_label": "Full-Stack / Automation & NLP",
+                "short_description": "Autonomous quick-commerce price intelligence engine that parses multilingual grocery lists, matches items via Bayesian rating algorithms, and automates dual-cart checkout across Zepto and Blinkit with 0% bill discrepancy.",
+                "problem": "Quick-commerce shoppers waste substantial time manually comparing prices and product availability across competing delivery apps like Zepto and Blinkit for weekly grocery lists.",
+                "idea": "Create an intelligent RPA and NLP engine that accepts unstructured grocery lists in Hindi or English, compares real-time store inventories, and automates cart creation with optimal pricing.",
+                "solution": "Engineered an off-screen RPA automation pipeline using Playwright and Chrome DevTools Protocol (CDP) connected to a multilingual NLP parser and WebSocket live comparison interface.",
+                "architecture": "Node.js & Express microservice orchestrating headless Playwright browsers via CDP, connected to a Python NLP parser, WebSocket price streaming, and a responsive web dashboard.",
+                "technologies": "Node.js, Express.js, Playwright, Chrome DevTools Protocol (CDP), WebSockets, JavaScript, Python",
+                "features": (
+                    "Dual-Platform Automation: Built an off-screen RPA engine using Playwright & CDP across Zepto and Blinkit, automating product search, pack increments, and background cart additions\n"
+                    "Multilingual NLP Parser: Developed a text parsing pipeline to extract items, units, and quantities from unstructured Hindi and English ration lists with automated budget detection\n"
+                    "Smart Matching & Fallback: Implemented Bayesian rating algorithms with category filters to pick top-rated products, auto-switching brands when stock limits hit\n"
+                    "Live Comparison & 1-Click Checkout: Integrated WebSockets to display verified side-by-side price breakdowns with 0% bill discrepancy, enabling instant 1-click cart checkout"
+                ),
+                "data_analyzed": (
+                    "Dark-store real-time product catalogs\n"
+                    "Unit and pack size conversions\n"
+                    "Bayesian customer rating weights\n"
+                    "Price discrepancies across vendors"
+                ),
+                "implementation": "Wrote automated CDP sessions driving headless Chromium instances, constructed custom NLP tokenizers for Hinglish ration lists, and pushed state deltas through persistent WebSockets.",
+                "challenges": "Managing dynamic dark-store out-of-stock events and reconciling discrepancies between package weights across competing catalog vendors.",
+                "results": "Achieved 0% bill discrepancy on price comparisons, reducing a 15-minute manual multi-app shopping process down to seconds.",
+                "learnings": "Mastered Chrome DevTools Protocol automation, Bayesian product ranking, multilingual regex & NLP extraction, and real-time WebSocket state management.",
+                "live_demo_url": "",
+                "github_url": "https://github.com/Abhi2701singh",
+                "is_featured": True,
+                "order": 3,
             }
         )
 
@@ -301,39 +343,43 @@ class Command(BaseCommand):
                 "live_demo_url": "https://3d-temple-run.pages.dev",
                 "github_url": "https://github.com/Abhi2701singh/temple_run_game",
                 "is_featured": True,
-                "order": 3,
+                "order": 4,
             }
         )
 
         Project.objects.update_or_create(
-            slug="studymate-notes-sharing-website",
+            slug="disaster-prediction-and-awareness-system",
             defaults={
-                "title": "StudyMate – Notes Sharing Website",
-                "category": "django",
-                "category_label": "Django Full-Stack",
-                "short_description": "A web platform for sharing and managing engineering notes.",
-                "problem": "Engineering students often face difficulties finding verified, organized study materials and lecture notes across various semesters and academic subjects.",
-                "idea": "Create a unified, community-driven academic portal where students and instructors can systematically upload, discover, and download quality lecture notes.",
-                "solution": "A robust Django-powered web portal providing authenticated access, organized academic hierarchies, search capabilities, and reliable document distribution.",
-                "architecture": "Django MVC Architecture -> Relational ORM Models (Subject, Semester, User, Document) -> Role-Based Auth Middleware -> Responsive Bootstrap Templates & Static File Pipeline.",
-                "technologies": "Django, HTML, CSS, Bootstrap, Database (SQLite / MySQL), Python",
+                "title": "Disaster Prediction and Awareness System",
+                "category": "aiml",
+                "category_label": "AI / ML & Climate",
+                "short_description": "Machine-learning based system for predicting flood and cyclone risks using historical and real-time weather data.",
+                "problem": "Natural calamities such as floods and cyclones inflict immense loss on human lives and infrastructure due to delayed meteorological alerts and fragmented warning distribution.",
+                "idea": "Leverage supervised machine learning models to analyze multi-variable atmospheric data, identify dangerous patterns, and generate rapid early warnings for vulnerable areas.",
+                "solution": "An intelligent predictive system that inputs atmospheric parameters, calculates disaster risk probabilities, classifies incident severity, and surfaces real-time early alerts.",
+                "architecture": "Meteorological Data Ingestion -> Feature Cleaning & Normalization -> Random Forest & Gradient Boosting Classifier Models -> Probability & Severity Assessment Engine -> Web-based Warning Dashboard.",
+                "technologies": "Python, Random Forest, Gradient Boosting, NumPy, Pandas, Scikit-learn",
                 "features": (
-                    "Secure authentication\n"
-                    "Admin-based content management\n"
-                    "Responsive interface\n"
-                    "Note upload\n"
-                    "Note download\n"
-                    "Categorized notes"
+                    "Disaster probability prediction\n"
+                    "Severity prediction\n"
+                    "Weather data analysis\n"
+                    "Early warning alerts"
                 ),
-                "data_analyzed": "",
-                "implementation": "Configured custom Django user models, file upload verification endpoints, and categorized document filters with an administrative review portal.",
-                "challenges": "Handling secure file uploads, preventing unverified file formats, and designing a lightweight, fast-loading responsive UI for mobile devices.",
-                "results": "Created an intuitive, responsive academic platform streamlining resource discovery for students.",
-                "learnings": "Mastered Django's file handling mechanisms, security best practices, model relationships, and production UI styling.",
+                "data_analyzed": (
+                    "Rainfall\n"
+                    "Humidity\n"
+                    "Temperature\n"
+                    "Wind Speed\n"
+                    "Pressure"
+                ),
+                "implementation": "Processed meteorological records with NumPy and Pandas. Implemented and benchmarked Random Forest and Gradient Boosting algorithms to optimize classification recall and prevent false negatives in danger alerts.",
+                "challenges": "Handling imbalanced historical disaster event records and non-linear interactions across atmospheric conditions.",
+                "results": "Delivered dependable disaster risk categorization with high sensitivity to extreme weather indicators.",
+                "learnings": "Gained deep understanding of machine learning ensemble techniques, climate feature engineering, and designing responsive risk alerts.",
                 "live_demo_url": "",
-                "github_url": "https://github.com/Abhi2701singh/StudyMate",
+                "github_url": "https://github.com/Abhi2701singh/ML",
                 "is_featured": True,
-                "order": 4,
+                "order": 5,
             }
         )
         self.stdout.write(self.style.SUCCESS("Seeded Featured Projects"))
@@ -341,32 +387,33 @@ class Command(BaseCommand):
         # 9. Education
         edu_data = [
             {
-                "degree": "B.Tech in Computer Science & Engineering",
-                "institution": "United Institute of Technology, Prayagraj",
-                "period": "Sep 2022 – June 2026",
-                "score": "CGPA: 7.4",
+                "degree": "Bachelor of Technology (B.Tech) in Computer Science & Engineering",
+                "institution": "United Institute of Technology, Prayagraj (AKTU)",
+                "period": "2022 – 2026",
+                "score": "74%",
                 "relevant_coursework": "Data Structures & Algorithms, Object-Oriented Programming (OOP), Database Management Systems (DBMS), Operating Systems, Computer Networks, Software Engineering, Web Technologies",
                 "order": 1
             },
             {
-                "degree": "Intermediate – Class XII, Science",
-                "institution": "PN National Public School",
-                "period": "Apr 2021 – Mar 2022",
+                "degree": "Intermediate (Class XII – Science)",
+                "institution": "PN National Public School (CBSE)",
+                "period": "2021 – 2022",
                 "score": "77%",
                 "relevant_coursework": "Physics, Chemistry, Mathematics, Computer Science",
                 "order": 2
             },
             {
-                "degree": "High School – Class X",
-                "institution": "PN National Public School",
-                "period": "Apr 2019 – Mar 2020",
-                "score": "66%",
+                "degree": "High School (Class X)",
+                "institution": "PN National Public School (CBSE)",
+                "period": "2019 – 2020",
+                "score": "65%",
                 "relevant_coursework": "Mathematics, Science, Social Science, English, Hindi",
                 "order": 3
             },
         ]
         for e in edu_data:
-            Education.objects.update_or_create(degree=e["degree"], institution=e["institution"], defaults=e)
+            Education.objects.update_or_create(degree=e["degree"], defaults=e)
+        self.stdout.write(self.style.SUCCESS("Seeded Education"))
         self.stdout.write(self.style.SUCCESS("Seeded Education"))
 
         # 10. Achievements (Real achievements based on verified hackathons & training)

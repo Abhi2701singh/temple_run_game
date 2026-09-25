@@ -267,7 +267,10 @@ def ai_assistant_api(request):
                 "reply": (
                     f"**Abhinav Singh** is a {profile.roles}.\n\n"
                     f"He specializes in building scalable Django backend systems, clean database schemas, "
-                    f"and interactive web interfaces. You can view or download his resume directly in the Resume section!"
+                    f"and interactive web interfaces.\n\n"
+                    f"📄 **Resume Options**:\n"
+                    f"• Direct PDF Download: Available in the Resume section\n"
+                    f"• Google Drive Preview: {profile.resume_view_link or 'https://drive.google.com/file/d/1rAC0lv-pYXRut90e3lMX8uBRM2q2GsfN/view?usp=sharing'}"
                 )
             })
 
