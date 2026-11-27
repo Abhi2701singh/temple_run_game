@@ -50,6 +50,7 @@ export class Game {
       Music.setBiome(biome.id);
       SoundSynth.playFanfare();
       if (this.ui) {
+        this.ui.showBiomeBanner(biome);
         this.ui.showToast(`Entering: ${biome.name} ${biome.icon}!`, '#' + (biome.accentColor || 0xf59e0b).toString(16).padStart(6, '0'));
       }
     };
@@ -84,6 +85,9 @@ export class Game {
 
     // Setup initial world
     this.world.init();
+
+    // Apply Graphics Quality
+    this.applyGraphicsQuality(Storage.get('settings')?.graphicsQuality || 'high');
 
     // Start render loop
     this.animate = this.animate.bind(this);
@@ -221,8 +225,35 @@ export class Game {
 
   handleTilt(gamma) {
     if (this.state !== 'PLAYING') return;
-    if (gamma < -18) this.player.moveLeft();
-    else if (gamma > 18) this.player.moveRight();
+    if (gamma < -14) this.player.moveLeft();
+    else if (gamma > 14) this.player.moveRight();
+  }
+
+  applyGraphicsQuality(quality) {
+    if (!this.renderer) return;
+
+    if (quality === 'low') {
+      this.renderer.setPixelRatio(1.0);
+      this.renderer.shadowMap.enabled = false;
+      if (this.dirLight) this.dirLight.castShadow = false;
+    } else if (quality === 'medium') {
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+      this.renderer.shadowMap.enabled = true;
+      if (this.dirLight) {
+        this.dirLight.castShadow = true;
+        this.dirLight.shadow.mapSize.width = 512;
+        this.dirLight.shadow.mapSize.height = 512;
+      }
+    } else { // 'high'
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.0));
+      this.renderer.shadowMap.enabled = true;
+      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      if (this.dirLight) {
+        this.dirLight.castShadow = true;
+        this.dirLight.shadow.mapSize.width = 1024;
+        this.dirLight.shadow.mapSize.height = 1024;
+      }
+    }
   }
 
   checkCollisions() {
@@ -313,16 +344,42 @@ export class Game {
     if (this.powerups.consumeShield()) {
       this.cameraController.addShake(0.5);
       this.inputs.triggerHaptic('heavy');
-      if (this.ui) this.ui.showToast('Shield Absorbed Impact!', '#00f0ff');
+      if (this.ui) {
+        this.ui.showToast('Shield Absorbed Impact!', '#00f0ff');
+        this.ui.showActionText('SHIELD SAVE!', '#00f0ff');
+      }
       return;
     }
 
-    // Player Crash / Game Over
+    // 2-Strike / Stumble Mechanic:
+    // If hitting a jump log or slide arch, and the Guardian is not already enraged:
+    const canStumble = (obs.type === 'JUMP' || obs.type === 'SLIDE') && !this.player.isStumbling && !this.guardian.isEnraged;
+
+    if (canStumble) {
+      this.player.stumble();
+      this.guardian.setStumble();
+      this.speed = Math.max(12, this.speed * 0.76); // Momentum loss
+      this.cameraController.addShake(0.75);
+      this.inputs.triggerHaptic('heavy');
+      if (this.ui) {
+        this.ui.triggerDamageFlash();
+        this.ui.showActionText('⚠️ STUMBLE!', '#ef4444');
+        this.ui.showToast('⚠️ The Beast surges close!', '#ef4444');
+      }
+      return;
+    }
+
+    // Fatal Crash / Game Over
     this.player.isDead = true;
-    this.cameraController.addShake(0.9);
+    this.guardian.setStumble();
+    this.cameraController.addShake(0.95);
     this.inputs.triggerHaptic('heavy');
     SoundSynth.playCrash();
     this.particles.spawnCrashBurst(this.player.group.position.x, this.player.y + 1, this.playerZ);
+
+    if (this.ui) {
+      this.ui.triggerDamageFlash();
+    }
 
     Music.stop();
 
@@ -345,13 +402,21 @@ export class Game {
       const bonus = this.powerups.getMultiplier();
       this.score += 50 * bonus;
       this.missions.recordEvent('collect_coins', 1);
+
+      // Floating Combo Streak Popups
+      if (this.comboCount % 20 === 0 && this.ui) {
+        this.ui.showActionText(`STREAK x${this.comboCount}!`, '#fef08a');
+      }
     } else if (col.type === 'GEM') {
       SoundSynth.playGem();
       this.particles.spawnGemBurst(pos.x, pos.y, pos.z);
       this.runGems++;
       this.score += 500;
       this.missions.recordEvent('collect_gems', 1);
-      if (this.ui) this.ui.showToast('+1 Rare Gem!', '#38bdf8');
+      if (this.ui) {
+        this.ui.showToast('+1 Rare Gem!', '#38bdf8');
+        this.ui.showActionText('+1 RARE GEM!', '#38bdf8');
+      }
     } else if (col.type === 'CHEST') {
       SoundSynth.playFanfare();
       this.particles.spawnGemBurst(pos.x, pos.y, pos.z);
@@ -359,10 +424,16 @@ export class Game {
       const gemReward = Math.random() > 0.5 ? 2 : 1;
       this.runCoins += coinReward;
       this.runGems += gemReward;
-      if (this.ui) this.ui.showToast(`Mystery Chest: +${coinReward}🪙 +${gemReward}💎!`, '#ffd700');
+      if (this.ui) {
+        this.ui.showToast(`Mystery Chest: +${coinReward}🪙 +${gemReward}💎!`, '#ffd700');
+        this.ui.showActionText(`MYSTERY CHEST!`, '#ffd700');
+      }
     } else if (col.type === 'POWERUP') {
       this.powerups.activate(col.powerType);
       this.missions.recordEvent('collect_powerup', 1);
+      if (this.ui) {
+        this.ui.showActionText(`${col.powerType.toUpperCase()}!`, '#10b981');
+      }
     }
   }
 

@@ -863,3 +863,306 @@ button {
   align-items: center;
   padding: 8px 0;
 }
+
+
+/* ==========================================================================
+   Ancient Stone & Gold Aesthetic Enhancements & Visual FX
+   ========================================================================== */
+
+/* 1. Screen FX Overlays */
+.damage-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 80;
+  box-shadow: inset 0 0 120px 45px rgba(239, 68, 68, 0.75);
+  animation: damagePulse 0.5s ease-out forwards;
+}
+
+@keyframes damagePulse {
+  0% { opacity: 0; transform: scale(1.04); }
+  35% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; }
+}
+
+.speed-lines-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+  background: radial-gradient(circle at center, transparent 40%, rgba(56, 189, 248, 0.22) 100%);
+  border: 2px solid rgba(56, 189, 248, 0.4);
+  box-shadow: inset 0 0 80px rgba(56, 189, 248, 0.45);
+  animation: windSpeed 0.15s infinite alternate;
+}
+
+@keyframes windSpeed {
+  0% { opacity: 0.7; }
+  100% { opacity: 1.0; }
+}
+
+/* 2. Dramatic Biome Milestone Banner */
+.biome-banner {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 220;
+  pointer-events: none;
+  animation: biomeBannerAnim 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.biome-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+  border: 2px solid #f59e0b;
+  border-radius: 20px;
+  padding: 12px 28px;
+  box-shadow: 0 0 35px rgba(245, 158, 11, 0.7), inset 0 2px 4px rgba(254, 240, 138, 0.4);
+}
+
+.biome-banner-ornament {
+  font-size: 1.4rem;
+  color: #f59e0b;
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+}
+
+.biome-banner-content {
+  text-align: center;
+}
+
+.biome-banner-tag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #38bdf8;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.biome-banner-content h2 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: #fef08a;
+  text-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
+  white-space: nowrap;
+}
+
+@keyframes biomeBannerAnim {
+  0% { opacity: 0; transform: translate(-50%, -40px) scale(0.85); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+  18% { transform: translate(-50%, 0) scale(1); }
+  82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -30px) scale(0.95); }
+}
+
+/* 3. Center Milestone & Biome Tracker */
+.hud-center-tracker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-progress-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+}
+
+.hud-progress-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 6px;
+  overflow: visible;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.hud-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #f59e0b);
+  border-radius: 6px;
+  transition: width 0.2s linear;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+.hud-progress-runner {
+  position: absolute;
+  top: -8px;
+  left: 0%;
+  transform: translateX(-50%);
+  font-size: 0.95rem;
+  transition: left 0.2s linear;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+}
+
+.hud-progress-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
+
+/* 4. Circular Radial Power-Up Timers */
+.radial-powerup-item {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+
+.radial-powerup-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.radial-track {
+  fill: rgba(15, 23, 42, 0.85);
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 4;
+}
+
+.radial-fill {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.radial-powerup-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.radial-powerup-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.radial-powerup-sec {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #fef08a;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+.radial-powerup-item.critical .radial-fill {
+  animation: criticalPulse 0.4s infinite alternate;
+}
+
+@keyframes criticalPulse {
+  0% { opacity: 0.4; }
+  100% { opacity: 1.0; }
+}
+
+/* 5. Floating Action Text Popups */
+.action-text-container {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 180;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-popup {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #fef08a;
+  text-shadow: 0 0 15px rgba(245, 158, 11, 0.9), 0 2px 4px rgba(0,0,0,0.9);
+  animation: actionFloat 1.2s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  letter-spacing: 1px;
+}
+
+@keyframes actionFloat {
+  0% { opacity: 0; transform: scale(0.6) translateY(20px); }
+  20% { opacity: 1; transform: scale(1.15) translateY(-5px); }
+  40% { transform: scale(1.0) translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.9); }
+}
+
+/* 6. Settings Graphics Quality Selector */
+.quality-selector-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.quality-pill-btn {
+  flex: 1;
+  padding: 8px 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quality-pill-btn.active {
+  background: var(--glass-gold);
+  border-color: var(--primary-gold);
+  color: #fef08a;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+}
+
+/* 7. Leaderboard Name Editor Bar */
+.leaderboard-name-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.leaderboard-input {
+  flex: 1;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #ffffff;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.leaderboard-input:focus {
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+}

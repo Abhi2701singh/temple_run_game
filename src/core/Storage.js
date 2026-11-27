@@ -8,6 +8,7 @@ const STORAGE_KEY = 'relic_odyssey_save_v1';
 const DEFAULT_STATE = {
   coins: 250, // Starting bonus
   gems: 10,
+  playerName: 'Explorer',
   highScore: 0,
   bestDistance: 0,
   totalRuns: 0,
@@ -40,11 +41,12 @@ const DEFAULT_STATE = {
     tiltControls: false
   },
   leaderboard: [
-    { name: 'Kael Shadowalker', score: 124500, distance: 4820, avatar: '🥷' },
-    { name: 'Sun Priestess Xochitl', score: 98200, distance: 3950, avatar: '👑' },
-    { name: 'Dr. Leo Vance', score: 76400, distance: 3100, avatar: '🤠' },
-    { name: 'T-Rex Rider', score: 54100, distance: 2340, avatar: '🦖' },
-    { name: 'Ancient Nomad', score: 32900, distance: 1600, avatar: '🗿' }
+    { name: 'Kael Shadowalker', score: 148500, distance: 4920, avatar: '🥷', country: '🇺🇸' },
+    { name: 'Arjun The Swift', score: 124200, distance: 4100, avatar: '👑', country: '🇮🇳' },
+    { name: 'Sun Priestess Xochitl', score: 98200, distance: 3950, avatar: '👑', country: '🇲🇽' },
+    { name: 'Kenji Tachibana', score: 76400, distance: 3100, avatar: '🤠', country: '🇯🇵' },
+    { name: 'Lucas Silva', score: 54100, distance: 2340, avatar: '🦖', country: '🇧🇷' },
+    { name: 'Sarah Croft', score: 38900, distance: 1850, avatar: '🗿', country: '🇬🇧' }
   ]
 };
 
@@ -136,12 +138,14 @@ class StorageManager {
     }
 
     // Check if player enters top leaderboard
+    const customName = this.data.playerName || 'Explorer';
     const playerEntry = {
-      name: 'You (' + this.getCharacterName(this.data.selectedCharacter) + ')',
+      name: `${customName} (${this.getCharacterName(this.data.selectedCharacter)})`,
       score: score,
       distance: distance,
       avatar: this.getCharacterAvatar(this.data.selectedCharacter),
-      isPlayer: true
+      isPlayer: true,
+      country: '🇮🇳'
     };
 
     // Filter out old player entry

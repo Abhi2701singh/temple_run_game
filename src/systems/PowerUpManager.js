@@ -74,6 +74,7 @@ export class PowerUpManager {
       this.game.player.setShieldActive(true);
     } else if (type === 'glider') {
       this.game.player.setFlightActive(true);
+      if (this.game.ui) this.game.ui.setSpeedLines(true);
     }
 
     if (this.game.ui) {
@@ -115,6 +116,7 @@ export class PowerUpManager {
           this.game.player.setShieldActive(false);
         } else if (type === 'glider') {
           this.game.player.setFlightActive(false);
+          if (this.game.ui) this.game.ui.setSpeedLines(false);
         }
       }
     }
@@ -148,6 +150,9 @@ export class PowerUpManager {
     if (this.game.player) {
       this.game.player.setShieldActive(false);
       this.game.player.setFlightActive(false);
+    }
+    if (this.game.ui) {
+      this.game.ui.setSpeedLines(false);
     }
   }
 }

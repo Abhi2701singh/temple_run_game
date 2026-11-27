@@ -19,7 +19,7 @@ export class UIManager {
     this.dailyUI = new DailyRewardsUI(game);
     this.leaderboardUI = new LeaderboardUI(game);
 
-    // Cache DOM Elements
+    // Cache Screen & Modal Elements
     this.screens = {
       menu: document.getElementById('menu-screen'),
       hud: document.getElementById('hud-screen'),
@@ -38,6 +38,19 @@ export class UIManager {
       biome: document.getElementById('hud-biome-name'),
       powerups: document.getElementById('hud-powerups')
     };
+
+    // Screen FX & Banner Elements
+    this.damageVignette = document.getElementById('damage-vignette');
+    this.speedLines = document.getElementById('speed-lines-overlay');
+    this.biomeBanner = document.getElementById('biome-banner');
+    this.biomeBannerTitle = document.getElementById('biome-banner-title');
+    this.actionTextContainer = document.getElementById('action-text-container');
+
+    // Milestone Tracker Elements
+    this.progressFill = document.getElementById('hud-progress-fill');
+    this.progressRunner = document.getElementById('hud-progress-runner');
+    this.progressTargetName = document.getElementById('hud-target-name');
+    this.progressTargetDist = document.getElementById('hud-target-dist');
 
     this.toastContainer = document.getElementById('toast-container');
 
@@ -135,6 +148,61 @@ export class UIManager {
         Storage.set('settings', s);
       });
     }
+
+    // Phone Tilt Controls (Gyroscope)
+    const tiltToggle = document.getElementById('setting-tilt');
+    const btnTiltPerm = document.getElementById('btn-request-tilt');
+    if (tiltToggle) {
+      tiltToggle.checked = Storage.get('settings')?.tiltControls ?? false;
+      if (btnTiltPerm && tiltToggle.checked) btnTiltPerm.classList.remove('hidden');
+
+      tiltToggle.addEventListener('change', (e) => {
+        const s = Storage.get('settings');
+        s.tiltControls = e.target.checked;
+        Storage.set('settings', s);
+        if (btnTiltPerm) {
+          btnTiltPerm.classList.toggle('hidden', !e.target.checked);
+        }
+      });
+    }
+
+    if (btnTiltPerm) {
+      btnTiltPerm.addEventListener('click', async () => {
+        SoundSynth.playClick();
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          try {
+            const resp = await DeviceOrientationEvent.requestPermission();
+            if (resp === 'granted') {
+              this.showToast('✅ Gyroscope Motion Activated!', '#10b981');
+            } else {
+              this.showToast('❌ Permission Denied for Motion', '#ef4444');
+            }
+          } catch (err) {
+            this.showToast('Motion Sensor Active!', '#10b981');
+          }
+        } else {
+          this.showToast('Motion Sensor Ready!', '#10b981');
+        }
+      });
+    }
+
+    // Graphics Quality Preset Buttons
+    const qualityBtns = document.querySelectorAll('.quality-pill-btn');
+    const currentQuality = Storage.get('settings')?.graphicsQuality || 'high';
+    qualityBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.quality === currentQuality);
+      btn.addEventListener('click', () => {
+        SoundSynth.playClick();
+        qualityBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const q = btn.dataset.quality;
+        const s = Storage.get('settings');
+        s.graphicsQuality = q;
+        Storage.set('settings', s);
+        this.game.applyGraphicsQuality(q);
+        this.showToast(`Graphics set to ${q.toUpperCase()}`, '#38bdf8');
+      });
+    });
   }
 
   bindClick(id, callback) {
@@ -156,6 +224,7 @@ export class UIManager {
     this.screens.pause.classList.add('hidden');
     this.screens.revive.classList.add('hidden');
     this.screens.menu.classList.remove('hidden');
+    this.setSpeedLines(false);
     this.updateHomeStats();
   }
 
@@ -177,22 +246,86 @@ export class UIManager {
       this.hud.biome.textContent = `${data.biome.icon} ${data.biome.name}`;
     }
 
-    // Active power-up progress bars
+    // Milestone Progress Bar (500m interval goals)
+    const dist = data.distance;
+    const nextMilestone = (Math.floor(dist / 500) + 1) * 500;
+    const prevMilestone = Math.floor(dist / 500) * 500;
+    const pct = Math.min(100, Math.max(0, ((dist - prevMilestone) / 500) * 100));
+
+    if (this.progressFill) this.progressFill.style.width = `${pct}%`;
+    if (this.progressRunner) this.progressRunner.style.left = `${pct}%`;
+    if (this.progressTargetDist) this.progressTargetDist.textContent = `${nextMilestone}m`;
+
+    // Circular Radial Power-Up Timers
     if (this.hud.powerups) {
       let html = '';
+      const C = 138.23; // 2 * PI * 22
       for (const [type, pData] of Object.entries(data.activePowerUps)) {
-        const pct = Math.max(0, (pData.remaining / pData.duration) * 100);
+        const ratio = Math.max(0, Math.min(1, pData.remaining / pData.duration));
+        const dashOffset = C * (1 - ratio);
+        const sec = Math.ceil(pData.remaining);
+        const isCritical = sec <= 3;
+
         html += `
-          <div class="powerup-badge" style="border-color: ${pData.config.color}">
-            <span class="powerup-icon">${pData.config.icon}</span>
-            <div class="powerup-bar-track">
-              <div class="powerup-bar-fill" style="width: ${pct}%; background: ${pData.config.color}"></div>
+          <div class="radial-powerup-item ${isCritical ? 'critical' : ''}">
+            <svg class="radial-powerup-svg" viewBox="0 0 58 58">
+              <circle class="radial-track" cx="29" cy="29" r="22" />
+              <circle class="radial-fill" cx="29" cy="29" r="22"
+                stroke="${pData.config.color}"
+                stroke-dasharray="${C}"
+                stroke-dashoffset="${dashOffset}" />
+            </svg>
+            <div class="radial-powerup-content">
+              <span class="radial-powerup-icon">${pData.config.icon}</span>
+              <span class="radial-powerup-sec">${sec}s</span>
             </div>
           </div>
         `;
       }
       this.hud.powerups.innerHTML = html;
     }
+  }
+
+  showBiomeBanner(biome) {
+    if (!this.biomeBanner || !this.biomeBannerTitle) return;
+    this.biomeBannerTitle.textContent = `${biome.icon} ${biome.name}`;
+    this.biomeBanner.classList.remove('hidden');
+
+    this.biomeBanner.style.animation = 'none';
+    this.biomeBanner.offsetHeight; // Force reflow
+    this.biomeBanner.style.animation = 'biomeBannerAnim 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+
+    setTimeout(() => {
+      this.biomeBanner.classList.add('hidden');
+    }, 3200);
+  }
+
+  triggerDamageFlash() {
+    if (!this.damageVignette) return;
+    this.damageVignette.classList.remove('hidden');
+    this.damageVignette.style.animation = 'none';
+    this.damageVignette.offsetHeight;
+    this.damageVignette.style.animation = 'damagePulse 0.5s ease-out forwards';
+
+    setTimeout(() => {
+      this.damageVignette.classList.add('hidden');
+    }, 500);
+  }
+
+  setSpeedLines(active) {
+    if (this.speedLines) {
+      this.speedLines.classList.toggle('hidden', !active);
+    }
+  }
+
+  showActionText(text, color = '#fef08a') {
+    if (!this.actionTextContainer) return;
+    const el = document.createElement('div');
+    el.className = 'action-popup';
+    el.style.color = color;
+    el.textContent = text;
+    this.actionTextContainer.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
   }
 
   updateHomeStats() {
@@ -252,6 +385,7 @@ export class UIManager {
   showGameOverScreen(data) {
     this.screens.hud.classList.add('hidden');
     this.screens.gameover.classList.remove('hidden');
+    this.setSpeedLines(false);
 
     const scoreEl = document.getElementById('gameover-score');
     const distEl = document.getElementById('gameover-distance');
